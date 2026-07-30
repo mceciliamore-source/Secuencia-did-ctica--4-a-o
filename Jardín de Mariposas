@@ -1,0 +1,2162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alas para aprender · ISFDyT N.° 123 — ENSA Arrecifes</title>
+<style>
+/* WIDGET BASE */
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:sans-serif;background:#F5F5F5}
+.hero{background:#1B5E20;color:#fff;padding:2rem 1.75rem 1.5rem;border-radius:12px;margin-bottom:1.5rem;position:relative;overflow:hidden}
+.hero::after{content:'';position:absolute;right:-40px;top:-40px;width:200px;height:200px;border:48px solid rgba(255,255,255,.06);border-radius:50%}
+.hero-badge{display:inline-block;background:rgba(255,255,255,.15);border:0.5px solid rgba(255,255,255,.25);color:#C8E6C9;font-size:11px;padding:3px 10px;border-radius:20px;margin-bottom:.75rem;letter-spacing:.5px}
+.hero h1{font-size:20px;font-weight:500;line-height:1.3;margin-bottom:.4rem}
+.hero-sub{font-size:13px;color:#A5D6A7;line-height:1.55;margin-bottom:1.25rem}
+.hero-pregunta{background:rgba(255,255,255,.1);border-left:3px solid #81C784;padding:.75rem 1rem;font-size:13.5px;font-style:italic;color:#E8F5E9;line-height:1.6}
+.ficha{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:1.5rem}
+.ficha-item{background:#F5F5F5;border:0.5px solid #DDD;border-radius:8px;padding:.6rem .85rem}
+.ficha-label{font-size:10px;color:#888;text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:.2rem}
+.ficha-val{font-size:12.5px;color:#1A1A1A;line-height:1.4}
+.nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1.25rem}
+.nav button{font-size:12px;padding:6px 14px;border-radius:20px;border:0.5px solid #999;background:#fff;color:#555;cursor:pointer;transition:all .15s}
+.nav button.active{background:#1B5E20;border-color:#1B5E20;color:#fff}
+.nav button:hover:not(.active){background:#F0F0F0}
+.panel{display:none}.panel.active{display:block}
+.section-title{font-size:16px;font-weight:500;color:#1A1A1A;margin-bottom:1rem;padding-bottom:.5rem;border-bottom:0.5px solid #DDD}
+.prose{font-size:13.5px;color:#555;line-height:1.75;margin-bottom:1rem}
+.col2{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+.col2-card{background:#F5F5F5;border:0.5px solid #DDD;border-radius:8px;padding:1rem}
+.col2-card h4{font-size:12px;font-weight:500;margin-bottom:.6rem;display:flex;align-items:center;gap:6px}
+.col2-card ul{list-style:none;padding:0}
+.col2-card li{font-size:12px;color:#555;padding:.3rem 0;border-bottom:0.5px solid #DDD;line-height:1.5;display:flex;gap:6px}
+.col2-card li:last-child{border-bottom:none}
+.col2-card li::before{content:'·';color:#AAA;flex-shrink:0}
+.cn-badge{color:#27500A;background:#EAF3DE;border:0.5px solid #C0DD97;font-size:10px;padding:2px 7px;border-radius:20px}
+.cs-badge{color:#0C447C;background:#E6F1FB;border:0.5px solid #85B7EB;font-size:10px;padding:2px 7px;border-radius:20px}
+.eval-card{background:#F5F5F5;border:0.5px solid #DDD;border-radius:8px;padding:1rem;margin-bottom:.75rem}
+.eval-card p{font-size:13px;color:#555;line-height:1.65;margin-bottom:.75rem}
+.crit-list{list-style:none;padding:0}
+.crit-list li{font-size:12.5px;color:#555;padding:.4rem 0;border-bottom:0.5px solid #DDD;display:flex;gap:8px;align-items:flex-start;line-height:1.5}
+.crit-list li:last-child{border-bottom:none}
+.crit-num{width:20px;height:20px;border-radius:50%;background:#1B5E20;color:#fff;font-size:10px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.clase-tabs{display:flex;gap:4px;margin-bottom:1rem;flex-wrap:wrap}
+.clase-tab{font-size:11.5px;padding:5px 12px;border:0.5px solid #999;border-radius:8px;background:#fff;color:#555;cursor:pointer;transition:all .15s}
+.clase-tab.active{background:#1B5E20;border-color:#1B5E20;color:#fff}
+.clase-tab:hover:not(.active){background:#F0F0F0}
+.clase-panel{display:none}.clase-panel.active{display:block}
+.clase-header{padding:1rem;border-radius:8px;margin-bottom:1rem;display:flex;align-items:center;gap:1rem}
+.clase-num{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:500;flex-shrink:0;color:#fff}
+.clase-info h3{font-size:15px;font-weight:500;margin-bottom:.2rem}
+.clase-info p{font-size:12px;color:#555;font-style:italic;line-height:1.5}
+.momento{border:0.5px solid #DDD;border-radius:8px;overflow:hidden;margin-bottom:.75rem}
+.momento-header{padding:.6rem 1rem;display:flex;align-items:center;gap:.6rem}
+.momento-header span{font-size:11px;font-weight:500;letter-spacing:.5px;text-transform:uppercase}
+.momento-header .tiempo{margin-left:auto;font-size:11px;color:#888;font-family:monospace}
+.momento-body{padding:.85rem 1rem;font-size:12.5px;color:#555;line-height:1.7}
+.momento-body strong{color:#1A1A1A;font-weight:500}
+.m-i{background:#EAF3DE;color:#27500A}.m-d{background:#E3F2FD;color:#0C447C}.m-c{background:#FAEEDA;color:#633806}
+.recursos-pill{display:inline-block;background:#F5F5F5;border:0.5px solid #DDD;border-radius:20px;font-size:11px;color:#555;padding:2px 9px;margin:.2rem 2px}
+.clase-nota{background:#FFF8E1;border-left:3px solid #F57C00;padding:.75rem 1rem;font-size:12.5px;color:#633806;line-height:1.65;margin-top:.75rem}
+.mariposas-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin-bottom:1.25rem}
+.mariposa-card{background:#F5F5F5;border:0.5px solid #DDD;border-radius:8px;padding:.75rem;text-align:center}
+.mari-ico{font-size:32px;margin-bottom:.4rem;display:block}
+.mari-nombre{font-size:12px;font-weight:500;color:#1A1A1A;margin-bottom:.15rem}
+.mari-cient{font-size:10.5px;color:#888;font-style:italic;margin-bottom:.35rem}
+.mari-planta{font-size:10.5px;color:#27500A;background:#EAF3DE;padding:2px 7px;border-radius:20px;display:inline-block}
+.num-badge{display:inline-flex;width:22px;height:22px;border-radius:50%;background:#1B5E20;color:#fff;align-items:center;justify-content:center;font-size:11px;font-weight:500;flex-shrink:0}
+.sintesis-table{width:100%;border-collapse:collapse;font-size:12px}
+.sintesis-table th{background:#1B5E20;color:#fff;padding:.6rem .75rem;text-align:left;font-weight:500;font-size:11px;letter-spacing:.3px}
+.sintesis-table td{padding:.55rem .75rem;border-bottom:0.5px solid #DDD;color:#555;vertical-align:top;line-height:1.5}
+.sintesis-table tr:nth-child(even) td{background:#F5F5F5}
+.biblio-item{padding:.75rem 0;border-bottom:0.5px solid #DDD;font-size:12.5px;color:#555;line-height:1.65;padding-left:1.25rem;text-indent:-1.25rem}
+.biblio-item:last-child{border-bottom:none}
+.manual-frame{border:0.5px solid #DDD;border-radius:12px;overflow:hidden;margin-top:.5rem}
+.manual-notice{background:#EAF3DE;border:0.5px solid #C0DD97;border-radius:8px;padding:1rem;margin-bottom:1rem;font-size:13px;color:#27500A;display:flex;gap:.75rem;align-items:flex-start}
+
+/* MANUAL SCOPED CSS */
+
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap');
+
+:root{
+    --bosque:   #1C3A20;
+    --musgo:    #3D6B42;
+    --helecho:  #6B9E5E;
+    --salvia:   #A8C49A;
+    --neblina:  #E8F0E4;
+    --tierra:   #6B4226;
+    --arcilla:  #C47A3A;
+    --arena:    #F2E4C8;
+    --hueso:    #FAF7F0;
+    --carbon:   #1A1A1A;
+    --grafito:  #3D3D3D;
+    --piedra:   #7A7A6E;
+    --blanco:   #FFFFFF;
+    --sombra:   rgba(28,58,32,0.12);
+  }
+
+*{ box-sizing: border-box; margin: 0; padding: 0; }
+
+body{
+    font-family: 'Inter', sans-serif;
+    background: var(--hueso);
+    color: var(--carbon);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+
+  /* ── PORTADA ─────────────────────────────────────────── */
+.mwrap .portada{
+    background: var(--bosque);
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+    position: relative;
+  }
+
+.mwrap .portada-left{
+    padding: 5rem 4rem 4rem 5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    z-index: 2;
+  }
+
+.mwrap .portada-badge{
+    display: inline-block;
+    background: var(--arcilla);
+    color: var(--blanco);
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 2px;
+    width: fit-content;
+    margin-bottom: 3rem;
+  }
+
+.mwrap .portada-titulo{
+    font-family: 'Playfair Display', serif;
+    font-size: 4.5rem;
+    font-weight: 900;
+    color: var(--blanco);
+    line-height: 1.05;
+    margin-bottom: 1.5rem;
+  }
+
+.mwrap .portada-titulo span{
+    color: var(--arcilla);
+  }
+
+.mwrap .portada-subtitulo{
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    font-size: 1.15rem;
+    color: var(--salvia);
+    line-height: 1.6;
+    max-width: 340px;
+    margin-bottom: 3rem;
+    border-left: 2px solid var(--arcilla);
+    padding-left: 1rem;
+  }
+
+.mwrap .portada-parte{
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 3rem;
+  }
+
+.mwrap .portada-parte-num{
+    width: 56px;
+    height: 56px;
+    border: 2px solid var(--arcilla);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 1.4rem;
+    color: var(--arcilla);
+    font-weight: 700;
+  }
+
+.mwrap .portada-parte-txt{
+    color: var(--neblina);
+    font-size: 0.85rem;
+    line-height: 1.4;
+  }
+
+.mwrap .portada-parte-txt strong{ display: block; font-size: 1rem; color: var(--blanco); }
+
+.mwrap .portada-footer{
+    border-top: 1px solid rgba(255,255,255,0.15);
+    padding-top: 1.5rem;
+  }
+
+.mwrap .portada-footer p{
+    font-size: 0.78rem;
+    color: var(--piedra);
+    font-family: 'Space Mono', monospace;
+  }
+
+.mwrap .portada-right{
+    background: var(--musgo);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+.mwrap .portada-right-inner{
+    padding: 4rem 3rem;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+  }
+
+.mwrap .portada-emoji-grande{
+    font-size: 14rem;
+    line-height: 1;
+    display: block;
+    margin-bottom: 2rem;
+    filter: drop-shadow(0 8px 32px rgba(0,0,0,0.4));
+  }
+
+.mwrap .portada-contenidos{
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 8px;
+    padding: 1.5rem;
+    text-align: left;
+  }
+
+.mwrap .portada-contenidos h4{
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--salvia);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+.mwrap .portada-contenidos li{
+    list-style: none;
+    color: var(--neblina);
+    font-size: 0.85rem;
+    padding: 0.35rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+.mwrap .portada-contenidos li::before{
+    content: '→';
+    color: var(--arcilla);
+    font-size: 0.8rem;
+    flex-shrink: 0;
+  }
+
+  /* ── CONTENEDOR PÁGINA ─────────────────────────────── */
+.mwrap .pagina{
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  /* ── SEPARADORES DE CAPÍTULO ───────────────────────── */
+.mwrap .cap-header{
+    background: var(--bosque);
+    color: var(--blanco);
+    padding: 5rem 5rem 4rem;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 0;
+  }
+
+.mwrap .cap-header::after{
+    content: '';
+    position: absolute;
+    right: -60px;
+    top: -60px;
+    width: 320px;
+    height: 320px;
+    border: 60px solid rgba(255,255,255,0.04);
+    border-radius: 50%;
+  }
+
+.mwrap .cap-numero{
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--arcilla);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+.mwrap .cap-numero::after{
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(255,255,255,0.2);
+    max-width: 80px;
+  }
+
+.mwrap .cap-titulo{
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--blanco);
+    line-height: 1.15;
+    max-width: 540px;
+    margin-bottom: 1.5rem;
+  }
+
+.mwrap .cap-desc{
+    font-size: 1rem;
+    color: var(--salvia);
+    font-weight: 300;
+    max-width: 500px;
+    line-height: 1.7;
+  }
+
+.mwrap .cap-emoji{
+    position: absolute;
+    right: 5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 8rem;
+    opacity: 0.35;
+  }
+
+  /* ── SECCIÓN DE CONTENIDO ──────────────────────────── */
+.mwrap .seccion{
+    background: var(--blanco);
+    padding: 3.5rem 4rem;
+    border-bottom: 1px solid var(--neblina);
+  }
+
+.mwrap .seccion-alt{ background: var(--hueso); }
+.mwrap .seccion-tierra{ background: var(--arena); }
+.mwrap .seccion-bosque-lite{ background: var(--neblina); }
+
+.mwrap .seccion h2{
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9rem;
+    color: var(--bosque);
+    margin-bottom: 1.5rem;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+.mwrap .seccion h3{
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    color: var(--tierra);
+    margin: 2rem 0 1rem;
+    font-weight: 700;
+  }
+
+.mwrap .seccion p{
+    color: var(--grafito);
+    margin-bottom: 1.2rem;
+    line-height: 1.8;
+    font-size: 0.95rem;
+  }
+
+.mwrap .seccion p:last-child{ margin-bottom: 0; }
+
+  /* ── CITA ────────────────────────────────────────────── */
+.mwrap .cita-bloque{
+    background: var(--bosque);
+    color: var(--neblina);
+    padding: 2.5rem 3rem;
+    border-radius: 4px;
+    margin: 2.5rem 0;
+    position: relative;
+  }
+
+.mwrap .cita-bloque::before{
+    content: '"';
+    font-family: 'Playfair Display', serif;
+    font-size: 6rem;
+    color: var(--arcilla);
+    position: absolute;
+    top: -0.5rem;
+    left: 1.5rem;
+    line-height: 1;
+    opacity: 0.5;
+  }
+
+.mwrap .cita-bloque p{
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-style: italic;
+    line-height: 1.7;
+    color: var(--neblina) !important;
+    margin-bottom: 1rem !important;
+    padding-left: 0.5rem;
+  }
+
+.mwrap .cita-bloque cite{
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--salvia);
+    letter-spacing: 0.5px;
+    padding-left: 0.5rem;
+    display: block;
+  }
+
+  /* ── GRID DE TARJETAS ──────────────────────────────── */
+.mwrap .grid-2{ display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin: 2rem 0; }
+.mwrap .grid-3{ display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.25rem; margin: 2rem 0; }
+.mwrap .grid-4{ display: grid; grid-template-columns: repeat(4,1fr); gap: 1rem; margin: 2rem 0; }
+
+.mwrap .tarjeta{
+    background: var(--blanco);
+    border: 1.5px solid var(--neblina);
+    border-radius: 6px;
+    padding: 1.5rem;
+    position: relative;
+  }
+
+.mwrap .tarjeta-verde{ border-left: 4px solid var(--musgo); }
+.mwrap .tarjeta-tierra{ border-left: 4px solid var(--arcilla); }
+.mwrap .tarjeta-oscura{ background: var(--bosque); color: var(--blanco); border: none; }
+
+.mwrap .tarjeta h4{
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    color: var(--bosque);
+    margin-bottom: 0.6rem;
+    font-weight: 700;
+  }
+
+.mwrap .tarjeta-oscura h4{ color: var(--neblina); }
+
+.mwrap .tarjeta p{
+    font-size: 0.88rem;
+    color: var(--piedra);
+    line-height: 1.6;
+    margin: 0 !important;
+  }
+
+.mwrap .tarjeta-oscura p{ color: var(--salvia) !important; }
+
+.mwrap .tarjeta-ico{
+    font-size: 2rem;
+    margin-bottom: 0.75rem;
+    display: block;
+  }
+
+  /* ── BADGE MONOSPACE ────────────────────────────────── */
+.mwrap .badge{
+    display: inline-block;
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 2px;
+    margin-bottom: 0.75rem;
+  }
+
+.mwrap .badge-verde{ background: var(--neblina); color: var(--musgo); }
+.mwrap .badge-tierra{ background: var(--arena); color: var(--tierra); }
+.mwrap .badge-oscuro{ background: var(--bosque); color: var(--salvia); }
+
+  /* ── LISTA ESTILIZADA ──────────────────────────────── */
+.mwrap .lista-eco{
+    list-style: none;
+    margin: 1.5rem 0;
+  }
+
+.mwrap .lista-eco li{
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--neblina);
+    font-size: 0.92rem;
+    color: var(--grafito);
+    line-height: 1.65;
+  }
+
+.mwrap .lista-eco li:last-child{ border-bottom: none; }
+
+.mwrap .lista-eco .ico{
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    background: var(--bosque);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    margin-top: 2px;
+  }
+
+  /* ── CICLO DE VIDA ──────────────────────────────────── */
+.mwrap .ciclo-grid{
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 0;
+    margin: 2rem 0;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1.5px solid var(--neblina);
+  }
+
+.mwrap .ciclo-fase{
+    padding: 1.75rem 1.25rem;
+    text-align: center;
+    position: relative;
+  }
+
+.mwrap .ciclo-fase:not(:last-child)::after{
+    content: '→';
+    position: absolute;
+    right: -10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--arcilla);
+    font-size: 1.2rem;
+    z-index: 2;
+  }
+
+.mwrap .ciclo-fase:nth-child(1){ background: var(--neblina); }
+.mwrap .ciclo-fase:nth-child(2){ background: var(--salvia); }
+.mwrap .ciclo-fase:nth-child(3){ background: var(--musgo); }
+.mwrap .ciclo-fase:nth-child(4){ background: var(--bosque); }
+
+.mwrap .ciclo-fase .fase-ico{ font-size: 2.5rem; display: block; margin-bottom: 0.6rem; }
+.mwrap .ciclo-fase .fase-num{
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    opacity: 0.6;
+    display: block;
+    margin-bottom: 0.35rem;
+  }
+.mwrap .ciclo-fase h4{
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 0.4rem;
+  }
+.mwrap .ciclo-fase p{
+    font-size: 0.78rem;
+    line-height: 1.55;
+    opacity: 0.85;
+    margin: 0 !important;
+  }
+
+.mwrap .ciclo-fase:nth-child(1) h4, .mwrap .ciclo-fase:nth-child(1) .fase-num{ color: var(--bosque); }
+.mwrap .ciclo-fase:nth-child(1) p{ color: var(--grafito); }
+.mwrap .ciclo-fase:nth-child(2) h4, .mwrap .ciclo-fase:nth-child(2) .fase-num{ color: var(--bosque); }
+.mwrap .ciclo-fase:nth-child(2) p{ color: var(--grafito); }
+.mwrap .ciclo-fase:nth-child(3) h4{ color: var(--blanco); }
+.mwrap .ciclo-fase:nth-child(3) .fase-num{ color: var(--neblina); }
+.mwrap .ciclo-fase:nth-child(3) p{ color: var(--neblina); }
+.mwrap .ciclo-fase:nth-child(4) h4{ color: var(--blanco); }
+.mwrap .ciclo-fase:nth-child(4) .fase-num{ color: var(--salvia); }
+.mwrap .ciclo-fase:nth-child(4) p{ color: var(--salvia); }
+
+  /* ── ALERTA / RECUADRO ─────────────────────────────── */
+.mwrap .alerta{
+    border-left: 4px solid var(--arcilla);
+    background: var(--arena);
+    padding: 1.25rem 1.5rem;
+    border-radius: 0 4px 4px 0;
+    margin: 2rem 0;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+.mwrap .alerta-ico{ font-size: 1.4rem; flex-shrink: 0; margin-top: 1px; }
+
+.mwrap .alerta-body h4{
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--tierra);
+    margin-bottom: 0.35rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 0.78rem;
+  }
+
+.mwrap .alerta-body p{
+    font-size: 0.88rem;
+    color: var(--grafito);
+    line-height: 1.65;
+    margin: 0 !important;
+  }
+
+  /* ── TABLA DE PLANTAS ──────────────────────────────── */
+.mwrap .tabla-plantas{
+    width: 100%;
+    border-collapse: collapse;
+    margin: 2rem 0;
+    font-size: 0.85rem;
+  }
+
+.mwrap .tabla-plantas thead tr{
+    background: var(--bosque);
+    color: var(--blanco);
+  }
+
+.mwrap .tabla-plantas thead th{
+    padding: 0.9rem 1rem;
+    text-align: left;
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 400;
+  }
+
+.mwrap .tabla-plantas tbody tr:nth-child(even){ background: var(--neblina); }
+.mwrap .tabla-plantas tbody tr:nth-child(odd){ background: var(--blanco); }
+.mwrap .tabla-plantas tbody tr:hover{ background: var(--arena); }
+
+.mwrap .tabla-plantas tbody td{
+    padding: 0.8rem 1rem;
+    color: var(--grafito);
+    border-bottom: 1px solid var(--neblina);
+    vertical-align: top;
+    line-height: 1.5;
+  }
+
+.mwrap .tabla-plantas .cientifico{ font-style: italic; color: var(--musgo); }
+.mwrap .tag-hospedera, .mwrap .tag-nectarifera, .mwrap .tag-ambas{
+    display: inline-block;
+    font-size: 9px;
+    font-family: 'Space Mono', monospace;
+    padding: 2px 6px;
+    border-radius: 2px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+.mwrap .tag-hospedera{ background: var(--arena); color: var(--tierra); }
+.mwrap .tag-nectarifera{ background: var(--neblina); color: var(--musgo); }
+.mwrap .tag-ambas{ background: var(--bosque); color: var(--salvia); }
+
+  /* ── PASOS ─────────────────────────────────────────── */
+.mwrap .paso-grid{ margin: 2rem 0; }
+
+.mwrap .paso{
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: 1.5rem;
+    padding: 2rem 0;
+    border-bottom: 1px solid var(--neblina);
+    align-items: flex-start;
+  }
+
+.mwrap .paso:last-child{ border-bottom: none; }
+
+.mwrap .paso-num{
+    width: 64px;
+    height: 64px;
+    background: var(--bosque);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--arcilla);
+    flex-shrink: 0;
+  }
+
+.mwrap .paso h4{
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    color: var(--bosque);
+    margin-bottom: 0.6rem;
+    font-weight: 700;
+  }
+
+.mwrap .paso p{
+    font-size: 0.9rem;
+    color: var(--grafito);
+    line-height: 1.7;
+    margin-bottom: 0.6rem !important;
+  }
+
+.mwrap .paso-sub{
+    list-style: none;
+    margin-top: 0.75rem;
+  }
+
+.mwrap .paso-sub li{
+    font-size: 0.85rem;
+    color: var(--grafito);
+    padding: 0.25rem 0;
+    padding-left: 1.2rem;
+    position: relative;
+    line-height: 1.55;
+  }
+
+.mwrap .paso-sub li::before{
+    content: '–';
+    position: absolute;
+    left: 0;
+    color: var(--arcilla);
+  }
+
+  /* ── ACORDEÓN DE RECAUDOS ──────────────────────────── */
+.mwrap .recaudos-grid{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+    margin: 2rem 0;
+  }
+
+.mwrap .recuadro-si{ border: 1.5px solid var(--musgo); border-radius: 6px; overflow: hidden; }
+.mwrap .recuadro-no{ border: 1.5px solid #C04040; border-radius: 6px; overflow: hidden; }
+
+.mwrap .recuadro-header{
+    padding: 0.75rem 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+
+.mwrap .recuadro-si .recuadro-header{ background: var(--musgo); color: var(--blanco); }
+.mwrap .recuadro-no .recuadro-header{ background: #C04040; color: var(--blanco); }
+
+.mwrap .recuadro-body{ padding: 1rem 1.25rem; }
+
+.mwrap .recuadro-body li{
+    list-style: none;
+    font-size: 0.87rem;
+    color: var(--grafito);
+    padding: 0.45rem 0;
+    border-bottom: 1px solid var(--neblina);
+    line-height: 1.5;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+.mwrap .recuadro-body li:last-child{ border-bottom: none; }
+.mwrap .recuadro-si .recuadro-body li::before{ content: '✓'; color: var(--musgo); font-weight: 700; flex-shrink: 0; }
+.mwrap .recuadro-no .recuadro-body li::before{ content: '✗'; color: #C04040; font-weight: 700; flex-shrink: 0; }
+
+  /* ── PLACEHOLDER FOTO ──────────────────────────────── */
+.mwrap .foto-placeholder{
+    background: var(--neblina);
+    border: 2px dashed var(--salvia);
+    border-radius: 6px;
+    padding: 3rem;
+    text-align: center;
+    margin: 1.5rem 0;
+    color: var(--piedra);
+  }
+
+.mwrap .foto-placeholder .ico{ font-size: 2.5rem; display: block; margin-bottom: 0.75rem; }
+.mwrap .foto-placeholder p{ font-size: 0.85rem; line-height: 1.5; margin: 0 !important; color: var(--piedra) !important; }
+.mwrap .foto-placeholder strong{ color: var(--musgo); }
+
+.mwrap .foto-grid-2{ display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.5rem 0; }
+.mwrap .foto-grid-3{ display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; margin: 1.5rem 0; }
+
+  /* ── MORFOLOGÍA VISUAL ─────────────────────────────── */
+.mwrap .morfo-bloque{
+    background: var(--bosque);
+    color: var(--blanco);
+    padding: 2.5rem;
+    border-radius: 6px;
+    margin: 2rem 0;
+  }
+
+.mwrap .morfo-bloque h3{
+    font-family: 'Playfair Display', serif;
+    color: var(--arcilla);
+    font-size: 1.1rem;
+    margin-bottom: 1.25rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-style: normal;
+  }
+
+.mwrap .morfo-item{
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    padding: 0.65rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: var(--neblina);
+  }
+
+.mwrap .morfo-item:last-child{ border-bottom: none; }
+
+.mwrap .morfo-item span:first-child{
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--arcilla);
+    flex-shrink: 0;
+    width: 90px;
+    padding-top: 2px;
+  }
+
+  /* ── CALENDARIO ────────────────────────────────────── */
+.mwrap .calendario{
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 1px;
+    background: var(--neblina);
+    border: 1px solid var(--neblina);
+    border-radius: 6px;
+    overflow: hidden;
+    margin: 2rem 0;
+  }
+
+.mwrap .cal-mes{
+    background: var(--blanco);
+    padding: 1.25rem 1rem;
+    text-align: center;
+  }
+
+.mwrap .cal-mes-header{
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--piedra);
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+
+.mwrap .cal-mes-nombre{
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--bosque);
+    display: block;
+    margin-bottom: 0.75rem;
+  }
+
+.mwrap .cal-tarea{
+    display: inline-block;
+    font-size: 0.75rem;
+    background: var(--neblina);
+    color: var(--musgo);
+    padding: 3px 7px;
+    border-radius: 2px;
+    margin: 2px;
+    font-family: 'Inter', sans-serif;
+    line-height: 1.4;
+  }
+
+  /* ── PIE DE PÁGINA ─────────────────────────────────── */
+.mwrap .pie{
+    background: var(--bosque);
+    color: var(--salvia);
+    padding: 2.5rem 5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8rem;
+    font-family: 'Space Mono', monospace;
+    letter-spacing: 0.5px;
+  }
+
+.mwrap .pie a{ color: var(--arcilla); text-decoration: none; }
+
+  /* ── PRINT ─────────────────────────────────────────── */
+  @media print {
+.mwrap .portada{ page-break-after: always; }
+.mwrap .cap-header{ page-break-before: always; }
+.mwrap .seccion{ page-break-inside: avoid; }
+  }
+
+
+.modal-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.45);z-index:1000;align-items:center;justify-content:center}
+.modal-overlay.open{display:flex}
+.modal-box{background:#fff;border-radius:12px;width:90%;max-width:680px;max-height:88vh;overflow-y:auto;padding:0}
+.modal-header{position:sticky;top:0;background:#1B5E20;color:#fff;padding:1rem 1.25rem;display:flex;justify-content:space-between;align-items:center;border-radius:12px 12px 0 0}
+.modal-header h3{font-size:15px;font-weight:500;color:#fff;margin:0}
+.modal-header span{font-size:11px;color:#A5D6A7}
+.modal-close{background:none;border:none;color:#fff;font-size:22px;cursor:pointer;padding:0 4px;line-height:1}
+.modal-body{padding:1.5rem}
+.res-btn{display:inline-flex;align-items:center;gap:5px;background:#EAF3DE;border:0.5px solid #97C459;border-radius:20px;font-size:11px;color:#27500A;padding:3px 10px;margin:.2rem 2px;cursor:pointer;text-decoration:none}
+.res-btn:hover{background:#C8E6C9}
+.res-btn-amber{background:#FFF8E1;border-color:#EF9F27;color:#633806}
+.res-btn-amber:hover{background:#FAEEDA}
+.res-btn-blue{background:#E3F2FD;border-color:#85B7EB;color:#0C447C}
+.res-btn-blue:hover{background:#BBDEFB}
+.recursos-row{margin-top:.75rem;display:flex;flex-wrap:wrap;gap:4px}
+
+/* Modal content styles */
+.mdoc-title{font-size:18px;font-weight:500;color:#1B5E20;margin-bottom:.25rem}
+.mdoc-sub{font-size:13px;color:#666;font-style:italic;margin-bottom:1.5rem}
+.mdoc-parte{font-size:15px;font-weight:500;color:#1B5E20;margin:1.25rem 0 .5rem;padding-bottom:.35rem;border-bottom:1.5px solid #C8E6C9}
+.mdoc-p{font-size:13.5px;color:#333;line-height:1.8;margin-bottom:.9rem;text-align:justify;text-indent:1.5em}
+.mdoc-pausa{background:#EAF3DE;border-left:4px solid #388E3C;padding:.65rem 1rem;font-size:13px;color:#1B5E20;font-style:italic;margin:1rem 0;border-radius:0}
+.mdoc-box{background:#FDF5EB;border-left:4px solid #8B5E3C;padding:.75rem 1rem;font-size:12.5px;color:#444;margin:1rem 0;border-radius:0}
+.mdoc-box strong{color:#5D3A1A}
+.mdoc-glosario{width:100%;border-collapse:collapse;margin:1rem 0;font-size:12.5px}
+.mdoc-glosario td{padding:.6rem .85rem;border:0.5px solid #C8E6C9;vertical-align:top;line-height:1.55}
+.mdoc-glosario td:first-child{background:#1B5E20;color:#fff;font-weight:500;width:130px;font-size:11.5px}
+.mdoc-preguntas{margin:1rem 0}
+.mdoc-pregunta{display:grid;grid-template-columns:32px 1fr;gap:.75rem;margin-bottom:.75rem;align-items:flex-start}
+.mdoc-pnum{width:30px;height:30px;background:#F57C00;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;flex-shrink:0}
+.mdoc-ptxt{font-size:13px;color:#444;line-height:1.65;padding-top:4px;font-style:italic}
+.mdoc-consigna{background:#E8F5E9;border:0.5px solid #A5D6A7;border-radius:8px;padding:1rem;margin-top:1rem}
+.mdoc-consigna strong{font-size:13px;color:#1B5E20;display:block;margin-bottom:.5rem}
+.mdoc-consigna p{font-size:12.5px;color:#333;line-height:1.7}
+.mdoc-linea{border:none;border-bottom:1px solid #AAAAAA;display:block;width:100%;height:20px;margin:.35rem 0}
+
+/* Guia observacion */
+.mdoc-section-title{font-size:14px;font-weight:500;color:#fff;background:#1B5E20;padding:.5rem .85rem;border-radius:6px;margin:1.25rem 0 .75rem;display:flex;align-items:center;gap:.4rem}
+.mdoc-snum{width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0}
+.mdoc-instruccion{background:#F5F5F5;border:0.5px solid #DDD;border-radius:6px;padding:.6rem .85rem;font-size:12px;color:#555;line-height:1.55;margin-bottom:.85rem;font-style:italic}
+.mdoc-tabla-obs{width:100%;border-collapse:collapse;font-size:11.5px;margin:.75rem 0}
+.mdoc-tabla-obs th{background:#1B5E20;color:#fff;padding:.4rem .6rem;text-align:left;font-size:10.5px;font-weight:500}
+.mdoc-tabla-obs td{border:0.5px solid #DDD;padding:.4rem .6rem;height:30px}
+.mdoc-tabla-obs tr:nth-child(even) td{background:#F5F5F5}
+.mdoc-rel{border:0.5px solid #DDD;border-radius:6px;padding:.75rem;margin-bottom:.6rem}
+.mdoc-rel-label{display:inline-block;font-size:9.5px;font-weight:500;padding:2px 8px;border-radius:20px;margin-bottom:4px}
+.mdoc-tarea-box{background:#E8F5E9;border:1px solid #81C784;border-radius:8px;padding:1rem;margin-top:1rem}
+.mdoc-tarea-box strong{color:#1B5E20;display:block;margin-bottom:.4rem;font-size:13px}
+
+/* Ficha seguimiento */
+.ficha-seg{border:2px solid #1B5E20;border-radius:8px;padding:1.25rem;margin-top:.5rem}
+.ficha-seg-header{background:#1B5E20;color:#fff;margin:-1.25rem -1.25rem 1.25rem;padding:.85rem 1.25rem;border-radius:6px 6px 0 0;font-size:13.5px;font-weight:500}
+.ficha-seg-campo{margin-bottom:.85rem}
+.ficha-seg-label{font-size:11px;color:#666;text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:.25rem}
+.ficha-seg-linea{border:none;border-bottom:1.5px solid #388E3C;display:block;width:100%;height:24px}
+.ficha-seg-instrucciones{list-style:none;padding:0;margin:.85rem 0}
+.ficha-seg-instrucciones li{font-size:13px;color:#333;padding:.4rem 0;border-bottom:0.5px solid #DDD;line-height:1.55;display:flex;gap:.6rem}
+.ficha-seg-instrucciones li:last-child{border-bottom:none}
+.ficha-seg-registros{margin-top:.85rem}
+.ficha-seg-reg-row{display:grid;grid-template-columns:90px 1fr;gap:.5rem;margin-bottom:.4rem;font-size:12.5px}
+.ficha-pie{background:#EAF3DE;border-radius:0 0 6px 6px;margin:1.25rem -1.25rem -1.25rem;padding:.65rem 1.25rem;font-size:11.5px;color:#27500A;text-align:center;font-style:italic}
+</style>
+</head>
+<body style="padding:1rem;max-width:860px;margin:0 auto">
+
+<div class="hero">
+  <span class="hero-badge">ISFDyT N.° 123 · ENSA Arrecifes · 2026</span>
+  <h1>Secuencia didáctica interdisciplinaria<br>El paisaje de Arrecifes: antes y ahora</h1>
+  <p class="hero-sub">Jardín de Mariposas como dispositivo pedagógico · 4.° año de Educación Primaria<br>Ciencias Naturales · Ciencias Sociales · Prácticas del Lenguaje · 5 clases de 60 min</p>
+  <div class="hero-pregunta">¿Cómo y por qué cambió el paisaje del partido de Arrecifes, y qué tiene que ver ese cambio con las mariposas que ya no se ven?</div>
+</div>
+
+<div class="ficha">
+  <div class="ficha-item"><span class="ficha-label">Año</span><span class="ficha-val">4.° año de Educación Primaria</span></div>
+  <div class="ficha-item"><span class="ficha-label">Duración</span><span class="ficha-val">5 clases de 60 minutos</span></div>
+  <div class="ficha-item"><span class="ficha-label">Espacios</span><span class="ficha-val">Aula · Jardín de Mariposas · Entorno del barrio</span></div>
+  <div class="ficha-item"><span class="ficha-label">Marco legal</span><span class="ficha-val">Ley N.° 27.621 de EAI · Borghini et al. (2022)</span></div>
+</div>
+
+<div class="nav" id="main-nav">
+  <button class="active" onclick="showPanel('presentacion')">Presentación</button>
+  <button onclick="showPanel('contenidos')">Contenidos</button>
+  <button onclick="showPanel('propositos')">Propósitos</button>
+  <button onclick="showPanel('modos')">Modos de conocer</button>
+  <button onclick="showPanel('evaluacion')">Evaluación</button>
+  <button onclick="showPanel('secuencia')">Secuencia didáctica</button>
+  <button onclick="showPanel('sintesis')">Síntesis</button>
+  <button onclick="showPanel('biblio')">Bibliografía</button>
+  <button onclick="showPanel('manual')" style="background:#E65100;border-color:#E65100;color:#fff">📖 Manual</button>
+</div>
+
+<div id="presentacion" class="panel active">
+  <p class="section-title">Presentación de la secuencia</p>
+  <div class="mariposas-grid">
+    <div class="mariposa-card"><span class="mari-ico">🦋</span><div class="mari-nombre">Mariposa monarca</div><div class="mari-cient">Danaus erippus</div><span class="mari-planta">Asclepias curassavica</span></div>
+    <div class="mariposa-card"><span class="mari-ico">🦋</span><div class="mari-nombre">Mariposa del mburucuyá</div><div class="mari-cient">Agraulis vanillae</div><span class="mari-planta">Passiflora caerulea</span></div>
+    <div class="mariposa-card"><span class="mari-ico">🦋</span><div class="mari-nombre">Colias pampeana</div><div class="mari-cient">Colias lesbia</div><span class="mari-planta">Trifolium spp.</span></div>
+  </div>
+  <p class="prose">La presente secuencia didáctica se inscribe en el proyecto <strong>Alas para aprender</strong> del ISFDyT N.° 123 de la ENSA de Arrecifes y utiliza el jardín de mariposas escolar como dispositivo pedagógico central. El jardín no opera aquí como un recurso de apoyo opcional: es el eje desde el cual se articulan los contenidos curriculares de ambas áreas, se formulan las preguntas que orientan la enseñanza y se producen las evidencias de aprendizaje.</p>
+  <p class="prose">La pregunta central que organiza las cinco clases no puede responderse desde una sola disciplina: convoca simultáneamente los contenidos de Ciencias Naturales sobre seres vivos, relaciones ecológicas y adaptaciones, y los de Ciencias Sociales sobre transformaciones ambientales en el ámbito local, intervenciones humanas sobre el territorio y responsabilidades ciudadanas.</p>
+  <div style="background:#EAF3DE;border:0.5px solid #C0DD97;border-radius:8px;padding:1rem;margin-top:.5rem">
+    <p style="font-size:12px;color:#27500A;font-weight:500;margin-bottom:.4rem">🌿 Mariposas nativas del partido de Arrecifes que puede atraer el jardín</p>
+    <p style="font-size:12px;color:#444;line-height:1.6">Monarca · Mariposa del mburucuyá · Isoca del cardo · Colias pampeana · Mariposa naranja · Hortensia · Dama pintada</p>
+  </div>
+</div>
+
+<div id="contenidos" class="panel">
+  <p class="section-title">Contenidos curriculares articulados</p>
+  <div class="col2">
+    <div class="col2-card"><h4><span class="cn-badge">Ciencias Naturales</span></h4><ul>
+      <li>Bloque Seres Vivos: diversidad de organismos y sus relaciones con el ambiente</li>
+      <li>Adaptaciones de los seres vivos a las condiciones del medio</li>
+      <li>Interacciones entre seres vivos: alimentación, hospedaje y polinización</li>
+      <li>Cambios en la vegetación y poblaciones de animales por modificaciones del ambiente</li>
+      <li>Las mariposas como bioindicadoras: qué indica su presencia o ausencia</li>
+      <li>El ciclo de vida: huevo, oruga, crisálida, adulto</li>
+      <li>Relaciones interespecíficas: la monarca y la asclepias como dependencia específica</li>
+    </ul></div>
+    <div class="col2-card"><h4><span class="cs-badge">Ciencias Sociales</span></h4><ul>
+      <li>Los cambios ambientales en el ámbito local: causas naturales y antrópicas</li>
+      <li>Las intervenciones humanas: el avance agrícola en la llanura pampeana</li>
+      <li>El uso de agroquímicos y sus efectos sobre la biodiversidad local</li>
+      <li>La responsabilidad de distintos actores sociales frente a los cambios ambientales</li>
+      <li>El concepto de paisaje: componentes, cambios y permanencias</li>
+      <li>Reconstrucción del paisaje local a partir de fuentes orales y fotográficas</li>
+      <li>El derecho a un ambiente sano (art. 41 CN y Ley 27.621)</li>
+    </ul></div>
+  </div>
+</div>
+
+<div id="propositos" class="panel">
+  <p class="section-title">Propósitos de enseñanza</p>
+  <ul class="crit-list">
+    <li><span class="crit-num">1</span>Proponer situaciones de enseñanza donde el jardín funcione como fuente de información, espacio de observación sistemática y punto de partida para la indagación interdisciplinaria.</li>
+    <li><span class="crit-num">2</span>Favorecer la construcción de explicaciones cada vez más complejas sobre las relaciones entre las sociedades y su ambiente, articulando las dimensiones ecológica, histórica y social.</li>
+    <li><span class="crit-num">3</span>Promover el desarrollo del pensamiento crítico sobre las causas y consecuencias de los cambios ambientales locales, identificando responsabilidades de distintos actores sociales.</li>
+    <li><span class="crit-num">4</span>Habilitar el uso de diversas fuentes de información: observación directa, testimonios orales, fotografías, textos expositivos y cartografía local.</li>
+  </ul>
+</div>
+
+<div id="modos" class="panel">
+  <p class="section-title">Modos de conocer que se trabajan</p>
+  <div class="col2">
+    <div class="col2-card"><h4><span class="cn-badge">Ciencias Naturales</span></h4><ul>
+      <li>Observación sistemática en el jardín</li>
+      <li>Registro en el cuaderno de campo</li>
+      <li>Formulación y contraste de hipótesis</li>
+      <li>Comparación de datos a lo largo del tiempo</li>
+      <li>Construcción de explicaciones causales</li>
+    </ul></div>
+    <div class="col2-card"><h4><span class="cs-badge">Ciencias Sociales</span></h4><ul>
+      <li>Análisis de fuentes orales (encuesta)</li>
+      <li>Lectura e interpretación de fotografías históricas</li>
+      <li>Localización en mapas y cartografía local</li>
+      <li>Producción de textos informativos y argumentativos</li>
+      <li>Elaboración de conclusiones compartidas</li>
+    </ul></div>
+  </div>
+</div>
+
+<div id="evaluacion" class="panel">
+  <p class="section-title">Criterios e instrumentos de evaluación</p>
+  <div class="eval-card">
+    <p><strong>El proceso, no solo el producto.</strong> La evaluación es continua y se construye a partir de la observación del trabajo en el jardín, la calidad del registro en el cuaderno de campo y la participación en los intercambios colectivos.</p>
+    <ul class="crit-list">
+      <li><span class="crit-num">1</span>Capacidad de observación sistemática y descripción de lo observado en el jardín.</li>
+      <li><span class="crit-num">2</span>Comprensión de las relaciones entre los cambios ambientales y la presencia o ausencia de mariposas.</li>
+      <li><span class="crit-num">3</span>Uso de información de distintas fuentes para construir explicaciones.</li>
+      <li><span class="crit-num">4</span>Participación en debates con argumentos basados en evidencia.</li>
+      <li><span class="crit-num">5</span>Comprensión del concepto de corredor biológico y capacidad de explicar el cuidado de la planta a un adulto.</li>
+    </ul>
+  </div>
+</div>
+
+<div id="secuencia" class="panel">
+  <p class="section-title">Secuencia didáctica</p>
+  <div class="clase-tabs">
+    <button class="clase-tab active" onclick="showClase(1)">Clase 1</button>
+    <button class="clase-tab" onclick="showClase(2)">Clase 2</button>
+    <button class="clase-tab" onclick="showClase(3)">Clase 3</button>
+    <button class="clase-tab" onclick="showClase(4)">Clase 4</button>
+    <button class="clase-tab" onclick="showClase(5)">Clase 5</button>
+  </div>
+  <div id="clase-1" class="clase-panel active">
+    <div class="clase-header" style="background:#EAF3DE;border:0.5px solid #C0DD97">
+      <div class="clase-num" style="background:#1B5E20">1</div>
+      <div class="clase-info"><h3 style="color:#1B5E20">¿Cómo es nuestro jardín? Primera salida de observación</h3><p>Pregunta orientadora: ¿Qué organismos viven en o visitan el jardín de mariposas de nuestra escuela?</p></div>
+    </div>
+    <div class="momento"><div class="momento-header m-i"><span>Inicio</span><span class="tiempo">15 min</span></div><div class="momento-body"><strong>Activación:</strong> Antes de salir al jardín, la docente pregunta: ¿Qué esperamos encontrar? Los estudiantes registran anticipaciones en el cuaderno. Se reparte la guía de observación y se establecen acuerdos: no arrancar, no aplastar, observar antes de tocar.<br><br><span class="recursos-pill">Cuaderno de campo</span><span class="recursos-pill">Lápices</span></div></div>
+    <div class="momento"><div class="momento-header m-d"><span>Desarrollo</span><span class="tiempo">35 min</span></div><div class="momento-body"><strong>Salida al jardín (30 min):</strong> En grupos de 3 o 4, los estudiantes recorren el jardín. Deben registrar al menos 3 plantas, 3 insectos o animales, y 1 relación entre ellos. La docente guía: ¿qué come qué? ¿quién visita cuál planta? ¿hay orugas? ¿en qué planta?<br><br><button class="res-btn" onclick="openModal('modal-guia')">📋 Guía de observación</button><span class="recursos-pill">Lupa</span><span class="recursos-pill">Celular/tablet (opc.)</span></div></div>
+    <div class="momento"><div class="momento-header m-c"><span>Cierre</span><span class="tiempo">10 min</span></div><div class="momento-body">Puesta en común: cada grupo comparte 1 observación que llamó la atención. La docente anota palabras clave en el pizarrón.<br><br><strong>Tarea para el hogar:</strong> <em>¿Tu familia recuerda haber visto mariposas? ¿Dónde? ¿Cuáles?</em><br><br><span class="recursos-pill">Pizarrón</span></div></div>
+  </div>
+  <div id="clase-2" class="clase-panel">
+    <div class="clase-header" style="background:#E3F2FD;border:0.5px solid #85B7EB">
+      <div class="clase-num" style="background:#1565C0">2</div>
+      <div class="clase-info"><h3 style="color:#1565C0">¿Qué mariposas había antes? Memoria, plantas nativas y el portador hospedera-mariposa</h3><p>Pregunta orientadora: ¿Qué recuerdan los adultos sobre las mariposas de Arrecifes, qué plantas las sostenían y qué pasó con esas plantas?</p></div>
+    </div>
+    <div class="momento"><div class="momento-header m-i"><span>Inicio</span><span class="tiempo">15 min</span></div><div class="momento-body"><strong>La ruleta de voces (8 min):</strong> De pie en ronda, cada estudiante dice en voz alta una sola cosa que le contaron: el nombre de una mariposa, dónde la veían, o "nadie recordó nada". La docente anota únicamente los nombres de mariposas mencionadas.<br><br><strong>Mural colectivo "Antes / Hoy" (7 min):</strong> Una tira de papel grande con dos zonas. Cada estudiante pega un post-it con una mariposa o planta de los testimonios en la zona ANTES. El mural queda expuesto hasta la clase 5.<br><br><span class="recursos-pill">Papel afiche</span><span class="recursos-pill">Post-its</span><span class="recursos-pill">Marcadores</span></div></div>
+    <div class="momento"><div class="momento-header m-d"><span>Desarrollo</span><span class="tiempo">35 min</span></div><div class="momento-body"><strong>Nativas y exóticas (35 min):</strong> A partir de las plantas del mural, la docente introduce la distinción: PLANTA NATIVA (coevolucionó con las mariposas locales, las orugas se alimentan de sus hojas) vs. PLANTA EXÓTICA (las mariposas no la reconocen como hospedera). Se muestran imágenes de 3 nativas (Asclepias, Passiflora, Verbena) y 3 exóticas (ligustro, acacia negra, rosa). Los estudiantes marcan el mural con dos colores.<br><br><em>Pregunta clave: ¿Qué le pasa a una mariposa cuando su planta hospedera se convierte en un lote de soja?</em><br><br><span class="recursos-pill">Imágenes de 6 plantas</span><span class="recursos-pill">Post-its 2 colores</span></div></div>
+    <div class="momento"><div class="momento-header m-c"><span>Cierre</span><span class="tiempo">10 min</span></div><div class="momento-body"><strong>Portador hospedera-mariposa:</strong> Cada estudiante elige una mariposa del mural y confecciona una tarjeta A5 doblada: frente (nombre + dibujo), interior izquierdo (planta hospedera, si es nativa o exótica, dónde se encontraba), interior derecho (¿sigue viéndose? ¿qué planta podríamos tener?). El portador orienta la elección en la clase 5.<br><br><span class="recursos-pill">Cartulina A5</span><span class="recursos-pill">Marcadores</span></div></div>
+  </div>
+  <div id="clase-3" class="clase-panel">
+    <div class="clase-header" style="background:#FFF8E1;border:0.5px solid #FAC775">
+      <div class="clase-num" style="background:#F57C00">3</div>
+      <div class="clase-info"><h3 style="color:#E65100">El paisaje que fue: transformaciones del partido de Arrecifes</h3><p>Pregunta orientadora: ¿Qué cambió en el paisaje del partido de Arrecifes en los últimos 50 años y qué lo produjo?</p></div>
+    </div>
+    <div class="momento"><div class="momento-header m-i"><span>Inicio</span><span class="tiempo">15 min</span></div><div class="momento-body"><strong>El antes y el ahora en el mural:</strong> La docente retoma el mural y agrega una nueva pregunta: <em>¿Por qué tantas cosas están en el ANTES y tan pocas en el HOY?</em> En parejas, 3 minutos para escribir una respuesta en un post-it y pegarla. Puesta en común rápida y cierre: "Vamos a escuchar un texto que cuenta exactamente eso."<br><br><span class="recursos-pill">Mural de la clase 2</span><span class="recursos-pill">Post-its</span></div></div>
+    <div class="momento"><div class="momento-header m-d"><span>Desarrollo</span><span class="tiempo">35 min</span></div><div class="momento-body"><strong>Lectura en voz alta: "Cuando el campo se quedó en silencio" (20 min):</strong> Tres partes. Entre cada parte, una sola pregunta al grupo:<br>• Parte I: ¿Qué perdieron las mariposas cuando cambió el paisaje?<br>• Parte II: ¿Por qué desaparece la mariposa si desaparece su planta hospedera?<br>• Parte III: ¿Qué tiene que ver el herbicida con el jardín de la escuela?<br><br><strong>Discusión guiada (15 min):</strong> ¿Quiénes toman las decisiones sobre cómo usar la tierra? ¿Quiénes se benefician del avance de los cultivos? ¿Ese cambio fue inevitable?<br><br><button class="res-btn res-btn-amber" onclick="openModal('modal-texto')">📄 Texto "Cuando el campo se quedó en silencio"</button><span class="recursos-pill">Cuaderno de campo</span></div></div>
+    <div class="momento"><div class="momento-header m-c"><span>Cierre</span><span class="tiempo">10 min</span></div><div class="momento-body"><strong>Línea de tiempo en el cuaderno:</strong> ¿Qué había antes? → ¿Qué cambió y por qué? → ¿Cuáles son las consecuencias para las mariposas?<br><br><em>Pregunta puente: Si distintas personas tomaron decisiones que afectaron el paisaje y las mariposas, ¿quiénes son responsables?</em></div></div>
+  </div>
+  <div id="clase-4" class="clase-panel">
+    <div class="clase-header" style="background:#F3E5F5;border:0.5px solid #CE93D8">
+      <div class="clase-num" style="background:#7B1FA2">4</div>
+      <div class="clase-info"><h3 style="color:#4A148C">¿Quiénes son responsables? Actores, derechos y territorios</h3><p>Pregunta orientadora: ¿Quiénes toman las decisiones que afectan el ambiente local y qué responsabilidades tienen?</p></div>
+    </div>
+    <div class="momento"><div class="momento-header m-i"><span>Inicio</span><span class="tiempo">15 min</span></div><div class="momento-body"><strong>Recuperación:</strong> Retoma la pregunta del cierre de la clase 3. Introduce la noción de <strong>actores sociales</strong>: personas y grupos con intereses y responsabilidades diferentes frente a un mismo territorio.<br><br><span class="recursos-pill">Pizarrón</span></div></div>
+    <div class="momento"><div class="momento-header m-d"><span>Desarrollo</span><span class="tiempo">35 min</span></div><div class="momento-body"><strong>Juego de roles (30 min):</strong> Tarjetas con roles: el productor agropecuario · la familia del barrio · el municipio · los estudiantes · una organización ambientalista. Responden desde su rol: ¿Qué hacemos con la tierra? ¿Qué perdemos o ganamos?<br><br><strong>Debate (5 min):</strong> ¿Hay un único culpable? ¿Responsabilidades compartidas? Introduce el artículo 41 CN: el derecho a un ambiente sano es de todos.<br><br><span class="recursos-pill">Tarjetas de roles</span><span class="recursos-pill">Art. 41 CN adaptado</span></div></div>
+    <div class="momento"><div class="momento-header m-c"><span>Cierre</span><span class="tiempo">10 min</span></div><div class="momento-body">Reflexión en el jardín: <em>¿El jardín de mariposas puede considerarse un acto de ejercicio del derecho a un ambiente sano? ¿Por qué?</em> Responden en el cuaderno.<br><br><span class="recursos-pill">Jardín</span><span class="recursos-pill">Cuaderno de campo</span></div></div>
+    <div class="clase-nota"><strong>Vinculación con la Ley 27.621 (EAI):</strong> Esta clase trabaja el eje <em>Ejercer nuestros derechos</em> del Documento Marco de EAI (Borghini et al., 2022). La noción de responsabilidades comunes pero diferenciadas es central en el juego de roles.</div>
+  </div>
+  <div id="clase-5" class="clase-panel">
+    <div class="clase-header" style="background:#EAF3DE;border:0.5px solid #97C459">
+      <div class="clase-num" style="background:#3B6D11">5</div>
+      <div class="clase-info"><h3 style="color:#1B5E20">Manos en la tierra: taller de plantación y corredor de mariposas</h3><p>Pregunta orientadora: ¿Cómo podemos convertir nuestra casa, nuestro balcón o nuestro barrio en un refugio para las mariposas de Arrecifes?</p></div>
+    </div>
+    <div style="background:#EAF3DE;border:0.5px solid #C0DD97;border-radius:8px;padding:.75rem 1rem;margin-bottom:.75rem;font-size:12.5px;color:#27500A;line-height:1.65"><strong>¿Por qué esta clase es diferente?</strong> Las cuatro clases anteriores construyeron conocimiento. Esta clase transforma ese conocimiento en acción concreta y comunitaria. Cada estudiante se lleva a su hogar una planta hospedera nativa. Cada maceta que sale del jardín escolar es un nodo nuevo de un corredor biológico en construcción.</div>
+    <div class="momento"><div class="momento-header m-i"><span>Inicio</span><span class="tiempo">10 min</span></div><div class="momento-body"><strong>Recuperación:</strong> ¿Qué sería necesario para que las mariposas vuelvan a verse en Arrecifes? Introduce el concepto de <strong>corredor biológico</strong>: red de espacios con vegetación nativa que permite a las mariposas moverse y reproducirse.<br><br><span class="recursos-pill">Pizarrón</span></div></div>
+    <div class="momento"><div class="momento-header m-d"><span>Desarrollo</span><span class="tiempo">40 min</span></div><div class="momento-body"><strong>Taller en 4 estaciones:</strong><br>• <strong>Estación 1 — Sustrato:</strong> mezclan compost + tierra + perlita (2:1:1) en la maceta reciclada.<br>• <strong>Estación 2 — Plantación:</strong> plantan un esqueje de Asclepias curassavica o Verbena bonariensis (vivero ENSA).<br>• <strong>Estación 3 — Identificación:</strong> cartelito con nombre común, científico, mariposa que atrae e instrucción de cuidado.<br>• <strong>Estación 4 — Registro final del jardín:</strong> ¿qué cambió desde la clase 1?<br><br><span class="recursos-pill">Macetas recicladas</span><span class="recursos-pill">Sustrato</span><span class="recursos-pill">Esquejes (vivero ENSA)</span><span class="recursos-pill">Palitas</span></div></div>
+    <div class="momento"><div class="momento-header m-c"><span>Cierre</span><span class="tiempo">10 min</span></div><div class="momento-body"><strong>Acuerdo colectivo de cuidado:</strong> no usar pesticidas, dar sol, regar, observar si llegan mariposas y reportarlo. Se entrega la ficha de seguimiento en casa.<br><br><em>¿Cuántos jardines nuevos va a tener Arrecifes cuando lleguen a sus casas?</em><br><br><button class="res-btn res-btn-blue" onclick="openModal('modal-ficha')">📋 Ficha de seguimiento en casa</button><span class="recursos-pill">Jardín</span></div></div>
+  </div>
+</div>
+
+<div id="sintesis" class="panel">
+  <p class="section-title">Síntesis de la secuencia: el jardín como hilo conductor</p>
+  <div style="overflow-x:auto">
+  <table class="sintesis-table">
+    <thead><tr><th style="width:32px">#</th><th>Título</th><th>Contenidos Cs. Naturales</th><th>Contenidos Cs. Sociales</th><th>Actividad en el jardín</th></tr></thead>
+    <tbody>
+      <tr><td><span class="num-badge">1</span></td><td>Observación inicial</td><td>Seres vivos del jardín, relaciones observables</td><td>Primer contacto con el paisaje local</td><td>Salida de observación y registro en cuaderno de campo</td></tr>
+      <tr><td><span class="num-badge">2</span></td><td>Memoria y plantas nativas</td><td>Nativas/exóticas, coevolución, cambios en poblaciones</td><td>Testimonios orales, cambios ambientales locales</td><td>Ruleta de voces + mural + portador hospedera-mariposa</td></tr>
+      <tr><td><span class="num-badge">3</span></td><td>El paisaje que fue</td><td>Dependencia específica monarca-asclepias</td><td>Transformaciones del paisaje pampeano</td><td>Inicio del mural con anticipaciones + lectura y discusión</td></tr>
+      <tr><td><span class="num-badge">4</span></td><td>Actores y derechos</td><td>Efecto de agroquímicos sobre polinizadores</td><td>Actores sociales, responsabilidades, art. 41 CN</td><td>Reflexión en el jardín sobre derecho ambiental</td></tr>
+      <tr><td><span class="num-badge">5</span></td><td>Taller de plantación</td><td>Corredor biológico, interacciones, restauración de hábitat</td><td>Ciudadanía ambiental, acción colectiva, territorio</td><td>Plantación de hospederas + kit para jardín en casa</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+
+<div id="biblio" class="panel">
+  <p class="section-title">Bibliografía y fuentes curriculares</p>
+  <div>
+    <p class="biblio-item">Borghini, N., Calvete, M., Canciani, M. L. y Telias, A. (2022). <em>Educación Ambiental Integral. Documento Marco.</em> Ministerio de Educación de la Nación.</p>
+    <p class="biblio-item">Dirección Provincial de Educación Primaria [DPEP] (2026). <em>Ciencias Naturales. Jornadas Institucionales.</em> DGCyE, Provincia de Buenos Aires.</p>
+    <p class="biblio-item">Dirección Provincial de Educación Primaria [DPEP] (2026). <em>Ciencias Sociales. Jornadas Institucionales Febrero 2026.</em> DGCyE, Provincia de Buenos Aires.</p>
+    <p class="biblio-item">Ley N.° 27.621 de Educación Ambiental Integral (2021). <em>Boletín Oficial de la República Argentina.</em></p>
+    <p class="biblio-item">Torres Santomé, J. (1994). <em>Globalización e interdisciplinariedad: el currículo integrado.</em> Morata.</p>
+  </div>
+</div>
+
+<div id="manual" class="panel">
+  <p class="section-title">📖 Manual — Jardín de Mariposas en la Escuela · Parte 1</p>
+  <div class="manual-notice">
+    <span style="font-size:20px;flex-shrink:0">🌱</span>
+    <div><strong>Herramienta pedagógica para docentes de nivel primario · Partido de Arrecifes</strong><br>Basado en Ciccale Smit, M. (2022). <em>Jardines de mariposas educativos.</em> Ed. FAUBA. Adaptado para el partido de Arrecifes — Proyecto Alas para aprender · IFD N.° 123 / ENSA · 2026</div>
+  </div>
+  <div class="mwrap">
+<div class="portada">
+  <div class="portada-left">
+    <div>
+      <div class="portada-badge">IFD N.° 123 · ENSA Arrecifes · 2025</div>
+      <div class="portada-titulo">Jardín de<br>Mari<span>posas</span><br>en la Escuela</div>
+      <p class="portada-subtitulo">Manual situado para docentes de nivel primario del partido de Arrecifes, en el marco del Proyecto <em>Alas para Aprender</em>.</p>
+    </div>
+    <div>
+      <div class="portada-parte">
+        <div class="portada-parte-num">1</div>
+        <div class="portada-parte-txt">
+          <strong>El jardín: cómo construirlo</strong>
+          Qué son, por qué hacerlos, qué plantar y cómo mantenerlos
+        </div>
+      </div>
+      <div class="portada-footer">
+        <p>Basado en: Ciccale Smit, M. (2022). <em>Jardines de mariposas educativos</em>. Editorial FAUBA · Adaptado para el partido de Arrecifes</p>
+      </div>
+    </div>
+  </div>
+  <div class="portada-right">
+    <div class="portada-right-inner">
+      <span class="portada-emoji-grande">🦋</span>
+      <div class="portada-contenidos">
+        <h4>Contenidos de esta parte</h4>
+        <ul>
+          <li>¿Por qué no se ven tantas mariposas?</li>
+          <li>Qué es un jardín de mariposas</li>
+          <li>Las mariposas: rol ecológico y ciclo de vida</li>
+          <li>Plantas nativas: hospederas y nectaríferas</li>
+          <li>Diseño y construcción del jardín</li>
+          <li>Mantenimiento y evaluación</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<div class="cap-header">
+  <div class="cap-numero">Capítulo 01</div>
+  <h1 class="cap-titulo">¿Por qué no se ven tantas mariposas en Arrecifes?</h1>
+  <p class="cap-desc">Entender las causas de la pérdida de biodiversidad local es el primer paso para revertirla desde la escuela.</p>
+  <span class="cap-emoji">🌿</span>
+</div>
+
+<div class="seccion">
+  <div class="pagina">
+
+    <div class="cita-bloque">
+      <p>"La educación ambiental es una educación para la acción. Actúa ampliando nuestros conocimientos y conciencia acerca de los impactos de la actividad humana sobre el medio, pero con el objetivo último de mejorar nuestras capacidades para contribuir a la solución de los problemas."</p>
+      <cite>Libro Blanco de la Educación Ambiental, España, 1999</cite>
+    </div>
+
+    <h2>Las causas de la disminución</h2>
+
+    <p>Las principales causas de la disminución de mariposas en el partido de Arrecifes —y en toda la región pampeana— son la escasez de espacios verdes con plantas nativas y la presencia casi exclusiva de vegetación exótica en los espacios públicos y privados. Esto significa que se encuentran en muy baja medida aquellas plantas que brindan alimento a las mariposas en todos sus estadios.</p>
+
+    <p>Además, los espacios verdes se encuentran aislados unos de otros, con poca conexión entre sí, afectando el intercambio entre especies. A eso se suma la contaminación y el uso intensivo de agroquímicos, tanto en el área rural como en los jardines urbanos.</p>
+
+    <div class="grid-3">
+      <div class="tarjeta tarjeta-tierra">
+        <span class="tarjeta-ico">🌾</span>
+        <h4>Expansión agrícola</h4>
+        <p>La sustitución de vegetación nativa por monocultivos de soja y maíz eliminó las plantas hospederas y nectaríferas del paisaje pampeano.</p>
+      </div>
+      <div class="tarjeta tarjeta-tierra">
+        <span class="tarjeta-ico">☠️</span>
+        <h4>Agroquímicos</h4>
+        <p>Los herbicidas e insecticidas usados en campos y jardines son tóxicos para los lepidópteros en todos sus estadios de vida.</p>
+      </div>
+      <div class="tarjeta tarjeta-tierra">
+        <span class="tarjeta-ico">🏙️</span>
+        <h4>Fragmentación del hábitat</h4>
+        <p>Los parches de vegetación están aislados. Sin corredores biológicos, las mariposas no pueden moverse ni reproducirse.</p>
+      </div>
+    </div>
+
+    <h2>¿Qué es la Biodiversidad?</h2>
+
+    <p>Es la variedad de diferentes formas de vida en la Tierra: plantas, animales, hongos y microorganismos, los genes que contienen y los ecosistemas de los que forman parte. La biodiversidad se estudia en tres niveles:</p>
+
+    <ul class="lista-eco">
+      <li><span class="ico">1</span><div><strong>Diversidad genética:</strong> variación de genes dentro de especies y poblaciones.</div></li>
+      <li><span class="ico">2</span><div><strong>Diversidad de especies:</strong> variedad de especies (riqueza) y cantidad de organismos de cada especie (abundancia).</div></li>
+      <li><span class="ico">3</span><div><strong>Diversidad de ecosistemas:</strong> variedad de hábitats, comunidades y procesos ecológicos en la biósfera.</div></li>
+    </ul>
+
+    <div class="alerta">
+      <span class="alerta-ico">💡</span>
+      <div class="alerta-body">
+        <h4>Para recordar</h4>
+        <p>La biodiversidad también incluye la diversidad cultural e interacción humana. Los saberes sobre el territorio y sus seres vivos forman parte de este patrimonio. El conocimiento de qué mariposas volaban sobre el río Arrecifes hace 30 años es, también, biodiversidad.</p>
+      </div>
+    </div>
+
+    <h2>¿Cómo se puede revertir esta situación?</h2>
+
+    <p>Si bien en el partido escasean los espacios con vegetación nativa, se puede lograr la transformación de espacios —patios escolares, plazas, terrazas— en lugares con más diversidad de vida. Para ello, se debe construir un lugar fértil para que más vida se exprese.</p>
+
+    <p>La propuesta de este manual es el armado de un jardín de mariposas con plantas nativas en el espacio escolar. De esta manera, se crea un pequeño ecosistema biodiverso. Cuantas más plantas nativas haya en la localidad, mayor será la diversidad biológica y, por tanto, mejor la calidad ambiental urbana.</p>
+
+    <div class="foto-placeholder">
+      <span class="ico">📷</span>
+      <p><strong>Foto sugerida:</strong> imagen comparativa del patio antes y después de la instalación del jardín de la ENSA, o de una mariposa monarca sobre la asclepias del partido.</p>
+    </div>
+
+  </div>
+</div>
+
+
+
+<div class="cap-header">
+  <div class="cap-numero">Capítulo 02</div>
+  <h1 class="cap-titulo">Las mariposas: rol ecológico, morfología y ciclo de vida</h1>
+  <p class="cap-desc">Conocer a nuestras visitantes es el primer paso para recibirlas bien.</p>
+  <span class="cap-emoji">🦋</span>
+</div>
+
+<div class="seccion">
+  <div class="pagina">
+
+    <h2>Rol ecológico</h2>
+
+    <p>Las mariposas diurnas (orden Lepidoptera) cumplen un papel esencial en la red ecológica. Brindan el servicio ecosistémico de transferir polen entre flores, siendo fundamental para la reproducción de las plantas y la conservación de la biodiversidad.</p>
+
+    <p>Los lepidópteros son también importantes <strong>bioindicadores</strong>: debido a su estrecha relación con la flora nativa, presentan gran sensibilidad ante mínimos cambios en la calidad de sus hábitats. Su presencia o ausencia en un jardín escolar es información real sobre el estado del ambiente local.</p>
+
+    <div class="grid-2">
+      <div class="tarjeta tarjeta-verde">
+        <span class="badge badge-verde">Servicios ecológicos</span>
+        <ul class="lista-eco">
+          <li><span class="ico">🌸</span>Polinización de plantas nativas</li>
+          <li><span class="ico">🍃</span>Control de la masa vegetal (fase larval)</li>
+          <li><span class="ico">🐦</span>Eslabón en la red trófica (alimento de aves)</li>
+          <li><span class="ico">📊</span>Bioindicadoras de la salud del ecosistema</li>
+        </ul>
+      </div>
+      <div class="tarjeta tarjeta-oscura">
+        <span class="badge badge-oscuro">En la Argentina</span>
+        <p style="margin-bottom:0.75rem !important">Existen unas <strong style="color:var(--arcilla)">10.000 especies</strong> de lepidópteros, de las cuales 1.200 son mariposas diurnas.</p>
+        <p style="margin-bottom:0.75rem !important">En la provincia de Buenos Aires se hallan alrededor de <strong style="color:var(--arcilla)">200 especies</strong> de mariposas diurnas.</p>
+        <p>Las principales amenazas son la fragmentación de hábitat, el uso de agrotóxicos y las especies exóticas invasoras.</p>
+      </div>
+    </div>
+
+    <h2>Morfología de la mariposa adulta</h2>
+
+    <div class="morfo-bloque">
+      <h3>🦋 Cabeza</h3>
+      <div class="morfo-item"><span>Antenas</span><span>Brindan olfato y equilibrio. Las mariposas diurnas tienen antenas en forma de maza.</span></div>
+      <div class="morfo-item"><span>Ojos</span><span>Ojos compuestos con campo de visión amplio. Ven en el rango UV, percibiendo colores que el ojo humano no ve.</span></div>
+      <div class="morfo-item"><span>Espiritrompa</span><span>Aparato bucal succionador para libar néctar, minerales y azúcares. En reposo se pliega en espiral. Al lizar, el polen se adhiere y poliniza otras flores.</span></div>
+    </div>
+
+    <div class="morfo-bloque" style="background:var(--musgo);margin-top:1rem;">
+      <h3>🦋 Tórax y abdomen</h3>
+      <div class="morfo-item"><span>Alas</span><span>Dos pares de alas membranosas cubiertas de escamas que otorgan los colores. La coloración puede ser críptica (camuflaje), aposemática (aviso de toxicidad) o mimética.</span></div>
+      <div class="morfo-item"><span>Patas</span><span>Tres pares de patas con uñas para asegurarse en el sustrato al libar.</span></div>
+      <div class="morfo-item"><span>Abdomen</span><span>Contiene el sistema digestivo y el aparato genital. Con espiráculos laterales para respirar.</span></div>
+    </div>
+
+    <h2>Ciclo de vida completo</h2>
+
+    <p>Las mariposas atraviesan una <strong>metamorfosis completa</strong> con cuatro estadios. Este ciclo es uno de los mayores valores pedagógicos del jardín: es completamente observable a simple vista, en tiempos compatibles con el calendario escolar.</p>
+
+    <div class="ciclo-grid">
+      <div class="ciclo-fase">
+        <span class="fase-ico">🥚</span>
+        <span class="fase-num">Estadio 01</span>
+        <h4>Huevo</h4>
+        <p>Muy diversos en forma, textura y color según la especie. De 0,5 a 2 mm. Se depositan en el envés de las hojas de la planta hospedera. Duran pocos días.</p>
+      </div>
+      <div class="ciclo-fase">
+        <span class="fase-ico">🐛</span>
+        <span class="fase-num">Estadio 02</span>
+        <h4>Larva (oruga)</h4>
+        <p>Al nacer, la oruga come primero su propio huevo. Luego devora hojas. Muda de piel hasta 5 veces (ecdisis) antes de empupar. Todas producen seda.</p>
+      </div>
+      <div class="ciclo-fase">
+        <span class="fase-ico">🫘</span>
+        <span class="fase-num">Estadio 03</span>
+        <h4>Pupa (crisálida)</h4>
+        <p>Momento de quietud externa. Ocurren la histólisis (desmonte de estructuras) y la histogénesis (formación del adulto). Colores crípticos para camuflarse.</p>
+      </div>
+      <div class="ciclo-fase">
+        <span class="fase-ico">🦋</span>
+        <span class="fase-num">Estadio 04</span>
+        <h4>Adulto</h4>
+        <p>Emerge distribuyendo hemolinfa hasta tener las alas rígidas (~2 hs). Busca alimento y pareja. Su vida adulta varía de 1 semana a 8 meses según la especie.</p>
+      </div>
+    </div>
+
+    <div class="foto-grid-2">
+      <div class="foto-placeholder">
+        <span class="ico">📷</span>
+        <p><strong>Foto sugerida:</strong> huevo de monarca en el envés de la asclepias del jardín de la ENSA.</p>
+      </div>
+      <div class="foto-placeholder">
+        <span class="ico">📷</span>
+        <p><strong>Foto sugerida:</strong> oruga de monarca alimentándose, con las rayas características naranja/blanco/negro.</p>
+      </div>
+    </div>
+
+    <h2>Algunas especies de mariposas nativas del partido de Arrecifes</h2>
+
+    <p>El partido de Arrecifes forma parte de la ecorregión pampeana. Las siguientes especies son las más frecuentes en el partido y pueden ser atraídas al jardín escolar con las plantas adecuadas:</p>
+
+    <table class="tabla-plantas">
+      <thead>
+        <tr>
+          <th>Nombre común</th>
+          <th>Nombre científico</th>
+          <th>Tipo</th>
+          <th>Planta asociada</th>
+          <th>Dónde encontrarla</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Mariposa monarca</strong></td>
+          <td class="cientifico">Danaus erippus</td>
+          <td><span class="tag-ambas">hospedera + nect.</span></td>
+          <td>Asclepias curassavica</td>
+          <td>Bordes de caminos, río Arrecifes</td>
+        </tr>
+        <tr>
+          <td><strong>Mariposa del mburucuyá</strong></td>
+          <td class="cientifico">Agraulis vanillae</td>
+          <td><span class="tag-hospedera">hospedera</span></td>
+          <td>Passiflora caerulea</td>
+          <td>Monte ribereño, jardines</td>
+        </tr>
+        <tr>
+          <td><strong>Isoca del cardo</strong></td>
+          <td class="cientifico">Vanessa carye</td>
+          <td><span class="tag-hospedera">hospedera</span></td>
+          <td>Carduus, Cirsium spp.</td>
+          <td>Campos y bordes de cultivos</td>
+        </tr>
+        <tr>
+          <td><strong>Colias pampeana</strong></td>
+          <td class="cientifico">Colias lesbia</td>
+          <td><span class="tag-hospedera">hospedera</span></td>
+          <td>Trifolium, Medicago spp.</td>
+          <td>Pastizales, bordes de ruta</td>
+        </tr>
+        <tr>
+          <td><strong>Mariposa naranja</strong></td>
+          <td class="cientifico">Phoebis philea</td>
+          <td><span class="tag-nectarifera">nectarífera</span></td>
+          <td>Cassia, Senna spp.</td>
+          <td>Áreas arboladas, jardines</td>
+        </tr>
+        <tr>
+          <td><strong>Hortensia</strong></td>
+          <td class="cientifico">Euptoieta hortensia</td>
+          <td><span class="tag-ambas">hospedera + nect.</span></td>
+          <td>Passiflora, Viola spp.</td>
+          <td>Jardines, espacios verdes</td>
+        </tr>
+        <tr>
+          <td><strong>Dama pintada</strong></td>
+          <td class="cientifico">Vanessa braziliensis</td>
+          <td><span class="tag-nectarifera">nectarífera</span></td>
+          <td>Diversas con flores</td>
+          <td>Ampliamente distribuida</td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+</div>
+
+
+
+<div class="cap-header">
+  <div class="cap-numero">Capítulo 03</div>
+  <h1 class="cap-titulo">Plantas nativas: el corazón del jardín</h1>
+  <p class="cap-desc">Sin plantas nativas no hay mariposas. Sin plantas hospederas no hay ciclo completo.</p>
+  <span class="cap-emoji">🌿</span>
+</div>
+
+<div class="seccion seccion-bosque-lite">
+  <div class="pagina">
+
+    <h2>¿Qué son las plantas nativas?</h2>
+
+    <p>Las plantas nativas, indígenas o autóctonas, son aquellas que crecen en el lugar del que son originarias y han coevolucionado con la fauna de ese lugar, adaptadas al suelo y al clima de dicho ambiente. En el partido de Arrecifes, las plantas nativas corresponden a la ecorregión pampeana.</p>
+
+    <p>Esta coevolución es clave para el jardín de mariposas: las mariposas monarca, por ejemplo, <em>solo</em> pueden poner sus huevos en plantas del género Asclepias. Sin esa planta, no hay reproducción posible. Esta especialización, que puede parecer una limitación, es en realidad la información pedagógica más poderosa del jardín.</p>
+
+    <div class="grid-2">
+      <div class="tarjeta tarjeta-verde">
+        <span class="tarjeta-ico">🌱</span>
+        <span class="badge badge-verde">Plantas hospederas</span>
+        <h4>Para las larvas (orugas)</h4>
+        <p>Son las plantas donde las mariposas adultas ponen sus huevos. Las orugas se alimentan exclusivamente de las hojas de estas plantas. Cada especie de mariposa tiene una o pocas plantas hospederas específicas.</p>
+      </div>
+      <div class="tarjeta tarjeta-verde">
+        <span class="tarjeta-ico">🌸</span>
+        <span class="badge badge-verde">Plantas nectaríferas</span>
+        <h4>Para las mariposas adultas</h4>
+        <p>Son plantas con flores que producen néctar del que se alimentan las mariposas adultas. Sus flores suelen ser tubulosas, bilabiadas o compuestas, con colores que van del rojo al violeta.</p>
+      </div>
+    </div>
+
+    <h2>Consecuencias de la pérdida de plantas nativas</h2>
+
+    <p>En el área pampeana, las especies nativas han disminuido drásticamente debido a la fragmentación de hábitat por el avance de la agricultura y el reemplazo de la vegetación originaria por exóticas. Como consecuencia, la fauna también se homogeneizó: sin las plantas que necesitan, las mariposas no pueden establecerse.</p>
+
+    <div class="alerta">
+      <span class="alerta-ico">⚠️</span>
+      <div class="alerta-body">
+        <h4>Plantas exóticas invasoras</h4>
+        <p>Según la UICN, las plantas exóticas son la segunda causa de amenaza de especies nativas. Algunas se convierten en invasoras y colonizan espacios donde podría crecer vegetación nativa. En la región pampeana, la madreselva, el ligustro y la zarzamora son ejemplos frecuentes en los bordes ribereños del partido.</p>
+      </div>
+    </div>
+
+    <h2>Beneficios de plantar nativas en la escuela</h2>
+
+    <ul class="lista-eco">
+      <li><span class="ico">🐦</span>Alimento y refugio para aves e insectos diversos, no solo mariposas.</li>
+      <li><span class="ico">🌸</span>Polinización cruzada y reproducción de otras plantas nativas del entorno.</li>
+      <li><span class="ico">🌱</span>No requieren fertilizantes ni plaguicidas: están adaptadas al suelo y clima local.</li>
+      <li><span class="ico">⚖️</span>Contribuyen al equilibrio ecológico sin favorecer plagas ni invasoras.</li>
+      <li><span class="ico">🏛️</span>Valor cultural: muchas nativas tienen nombres en lenguas indígenas y están presentes en la memoria del territorio.</li>
+      <li><span class="ico">💊</span>Numerosas nativas tienen propiedades medicinales conocidas por las comunidades locales.</li>
+    </ul>
+
+    <h2>Guía de plantas para el jardín de Arrecifes</h2>
+
+    <table class="tabla-plantas">
+      <thead>
+        <tr>
+          <th>Nombre común</th>
+          <th>Nombre científico</th>
+          <th>Tipo</th>
+          <th>Mariposa asociada</th>
+          <th>Forma de vida</th>
+          <th>Sol</th>
+          <th>Floración</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Banderilla / Asclepias</strong></td>
+          <td class="cientifico">Asclepias curassavica</td>
+          <td><span class="tag-ambas">hospedera + nect.</span></td>
+          <td>Monarca</td>
+          <td>Herbácea perenne</td>
+          <td>Pleno sol</td>
+          <td>Primavera-otoño</td>
+        </tr>
+        <tr>
+          <td><strong>Mburucuyá</strong></td>
+          <td class="cientifico">Passiflora caerulea</td>
+          <td><span class="tag-hospedera">hospedera</span></td>
+          <td>Agraulis vanillae</td>
+          <td>Enredadera</td>
+          <td>Sol/semisombra</td>
+          <td>Primavera-verano</td>
+        </tr>
+        <tr>
+          <td><strong>Verbena morada</strong></td>
+          <td class="cientifico">Verbena bonariensis</td>
+          <td><span class="tag-nectarifera">nectarífera</span></td>
+          <td>Varias especies</td>
+          <td>Herbácea perenne</td>
+          <td>Pleno sol</td>
+          <td>Verano-otoño</td>
+        </tr>
+        <tr>
+          <td><strong>Cardo azul pampeano</strong></td>
+          <td class="cientifico">Eryngium paniculatum</td>
+          <td><span class="tag-nectarifera">nectarífera</span></td>
+          <td>Varias especies</td>
+          <td>Herbácea perenne</td>
+          <td>Pleno sol</td>
+          <td>Verano</td>
+        </tr>
+        <tr>
+          <td><strong>Chilca de olor</strong></td>
+          <td class="cientifico">Eupatorium inulifolium</td>
+          <td><span class="tag-ambas">hospedera + nect.</span></td>
+          <td>Actinote pellenea</td>
+          <td>Arbusto</td>
+          <td>Pleno sol</td>
+          <td>Verano-otoño</td>
+        </tr>
+        <tr>
+          <td><strong>Carqueja</strong></td>
+          <td class="cientifico">Baccharis trimera</td>
+          <td><span class="tag-nectarifera">nectarífera</span></td>
+          <td>Varias pequeñas</td>
+          <td>Arbusto</td>
+          <td>Sol/semisombra</td>
+          <td>Verano-otoño</td>
+        </tr>
+        <tr>
+          <td><strong>Trébol blanco</strong></td>
+          <td class="cientifico">Trifolium repens</td>
+          <td><span class="tag-hospedera">hospedera</span></td>
+          <td>Colias lesbia</td>
+          <td>Herbácea rastrera</td>
+          <td>Sol/semisombra</td>
+          <td>Primavera-verano</td>
+        </tr>
+        <tr>
+          <td><strong>Lantana</strong></td>
+          <td class="cientifico">Lantana camara</td>
+          <td><span class="tag-nectarifera">nectarífera</span></td>
+          <td>Varias especies</td>
+          <td>Arbusto</td>
+          <td>Pleno sol</td>
+          <td>Casi todo el año</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="alerta">
+      <span class="alerta-ico">🌱</span>
+      <div class="alerta-body">
+        <h4>¿Dónde conseguir plantas?</h4>
+        <p>El vivero del Profesorado de Agropecuaria de la ENSA produce plantas nativas disponibles para las escuelas primarias del partido. También se puede contactar al IFD N.° 123 para solicitar esquejes o semillas de las especies del jardín de la ENSA. Las plantas del jardín se pueden reproducir por esquejes de tallo (mburucuyá, lantana, verbena) o por semillas (asclepias, verbena).</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+
+<div class="cap-header">
+  <div class="cap-numero">Capítulo 04</div>
+  <h1 class="cap-titulo">Armado del jardín de mariposas</h1>
+  <p class="cap-desc">Del diagnóstico del patio al primer trasplante. Paso a paso y sin rodeos.</p>
+  <span class="cap-emoji">🏗️</span>
+</div>
+
+<div class="seccion seccion-tierra">
+  <div class="pagina">
+
+    <h2>Antes de empezar: observar el espacio</h2>
+
+    <p>El primer paso es convertirse en observador con actitud curiosa. Observar permite armar un diseño adecuado al sitio. Copiar diseños realizados en otros espacios puede no resultar exitoso por tener otro contexto ambiental. Lo que sí puede hacerse es tomar el jardín de la ENSA como inspiración y referencia.</p>
+
+    <div class="grid-2">
+      <div class="tarjeta">
+        <span class="badge badge-tierra">Elementos naturales</span>
+        <ul class="lista-eco" style="margin:0.5rem 0 0">
+          <li><span class="ico">☀️</span>Orientación solar y horas de sol directo por día</li>
+          <li><span class="ico">🌧️</span>Drenaje: ¿se acumula agua después de la lluvia?</li>
+          <li><span class="ico">🌱</span>Flora existente: ¿hay plantas ya instaladas?</li>
+          <li><span class="ico">🌬️</span>Viento: ¿el patio está muy expuesto?</li>
+        </ul>
+      </div>
+      <div class="tarjeta">
+        <span class="badge badge-tierra">Elementos funcionales</span>
+        <ul class="lista-eco" style="margin:0.5rem 0 0">
+          <li><span class="ico">👶</span>¿Cómo usan el espacio los estudiantes en el recreo?</li>
+          <li><span class="ico">🚪</span>¿Hay acceso fácil sin interrumpir circulación?</li>
+          <li><span class="ico">💧</span>¿Hay toma de agua cerca para el riego?</li>
+          <li><span class="ico">🔒</span>¿El espacio es seguro y accesible para los niños?</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>¿No hay espacio? Hay soluciones</h2>
+
+    <p>El jardín no necesita un patio ideal. Puede implementarse en distintas escalas según el espacio disponible:</p>
+
+    <div class="grid-3">
+      <div class="tarjeta tarjeta-verde">
+        <span class="tarjeta-ico">🏡</span>
+        <h4>En suelo (4 m² o más)</h4>
+        <p>La opción ideal. Permite instalar una diversidad de plantas y elementos complementarios. Se prepara el suelo con remoción y compost.</p>
+      </div>
+      <div class="tarjeta tarjeta-verde">
+        <span class="tarjeta-ico">🪣</span>
+        <h4>En macetas y cajones</h4>
+        <p>Perfecta para patios cementados. Cajones de madera reciclada, macetones de plástico o baldes. Requiere sustrato específico y más riego.</p>
+      </div>
+      <div class="tarjeta tarjeta-verde">
+        <span class="tarjeta-ico">🧱</span>
+        <h4>Jardín vertical</h4>
+        <p>Para espacios muy reducidos. Plantas trepadoras como el mburucuyá sobre una reja o pared. Minimalista pero efectivo.</p>
+      </div>
+    </div>
+
+    <h2>Recaudos esenciales: lo que sí y lo que no</h2>
+
+    <div class="recaudos-grid">
+      <div class="recuadro-si">
+        <div class="recuadro-header">✓ Sí hacer</div>
+        <div class="recuadro-body">
+          <ul>
+            <li>Usar solo plantas nativas o naturalizadas no invasoras</li>
+            <li>Dejar sectores con vegetación espontánea sin podar</li>
+            <li>Construir un bebedero con plato y piedras</li>
+            <li>Agrupar plantas en masas para mayor atractivo</li>
+            <li>Agregar compost una vez al año (en invierno)</li>
+            <li>Registrar todo en el cuaderno de campo colectivo</li>
+            <li>Involucrar a los estudiantes en cada etapa</li>
+          </ul>
+        </div>
+      </div>
+      <div class="recuadro-no">
+        <div class="recuadro-header">✗ No hacer</div>
+        <div class="recuadro-body">
+          <ul>
+            <li>Usar herbicidas, insecticidas o fungicidas en el jardín</li>
+            <li>Arrancar orugas de las hojas</li>
+            <li>Recolectar mariposas del ambiente para llevar al jardín</li>
+            <li>Podar en épocas de desove o durante la actividad larval</li>
+            <li>Regar en exceso (babosas, hongos) ni dejar secar (marchitez)</li>
+            <li>Plantar especies exóticas invasoras (ligustro, zarzamora)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+
+<div class="cap-header" style="background:var(--tierra)">
+  <div class="cap-numero" style="color:var(--arena)">Capítulo 05</div>
+  <h1 class="cap-titulo">Realización paso a paso</h1>
+  <p class="cap-desc" style="color:var(--arena)">Del primer golpe de pala al riego de asiento.</p>
+  <span class="cap-emoji">🌱</span>
+</div>
+
+<div class="seccion">
+  <div class="pagina">
+
+    <div class="paso-grid">
+
+      <div class="paso">
+        <div class="paso-num">1</div>
+        <div>
+          <h4>Preparar el suelo en terreno</h4>
+          <p>El suelo es un sistema vivo: un entramado de minerales, materia orgánica, hongos, bacterias e insectos. Se estima que se conoce apenas el 5% de los microorganismos del suelo. Tratarlo bien es condición del jardín.</p>
+          <ul class="paso-sub">
+            <li>Usar pala o laya para remover el suelo y airearlo, sin invertir el pan de tierra (los microorganismos aeróbicos están en los primeros centímetros).</li>
+            <li>Agregar compost: aproximadamente 1 kg por m² para nutrir el suelo.</li>
+            <li>Nivelar el terreno si hay desnivel.</li>
+            <li>Si no se planta el mismo día, cubrir el suelo con hojas secas o corteza para proteger la humedad.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="paso">
+        <div class="paso-num">2</div>
+        <div>
+          <h4>Preparar el sustrato en macetones</h4>
+          <p>Si el jardín va en cajones o macetas, el sustrato debe ser poroso y nutrido. Las macetas requieren más riego que el suelo abierto.</p>
+          <ul class="paso-sub">
+            <li>Sustrato ideal: 50% compost, 25% tierra fértil, 25% perlita (o viruta o ceniza como alternativas económicas).</li>
+            <li>Las macetas deben tener agujeros en la base para drenaje.</li>
+            <li>Colocar piedras en la base antes del sustrato para mejorar el drenaje.</li>
+            <li>La profundidad mínima de la maceta debe ser similar a la longitud de la planta a instalar.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="paso">
+        <div class="paso-num">3</div>
+        <div>
+          <h4>Trasplante de las plantas</h4>
+          <p>Una vez listo el suelo o el sustrato, llega el momento de plantar.</p>
+          <ul class="paso-sub">
+            <li>Hacerlo en día nublado o a la mañana temprano o al atardecer: el sol del mediodía daña las raíces expuestas.</li>
+            <li>Realizar el pozo donde irá la planta.</li>
+            <li>Retirar la planta de su maceta con el pan de tierra sin romperlo.</li>
+            <li>Ubicar la planta, tapar con tierra y cubrir con hojarasca para mantener la humedad.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="paso">
+        <div class="paso-num">4</div>
+        <div>
+          <h4>Riego de asiento</h4>
+          <p>Inmediatamente después del trasplante, regar con abundante agua. Esto elimina el aire del suelo alrededor de las raíces y evita la desecación.</p>
+          <ul class="paso-sub">
+            <li>Árboles y arbustos: al menos 20 litros.</li>
+            <li>Herbáceas: al menos 10 litros.</li>
+            <li>Si el suelo estaba muy seco, regar un poco antes del trasplante.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="paso">
+        <div class="paso-num">5</div>
+        <div>
+          <h4>Elementos complementarios del jardín</h4>
+          <p>Además de las plantas, el jardín puede enriquecerse con elementos que suman actividades didácticas y fomentan la autonomía del espacio:</p>
+          <ul class="paso-sub">
+            <li><strong>Bebedero:</strong> plato poco profundo con piedras y agua, o esponja empapada en agua azucarada. En zona soleada.</li>
+            <li><strong>Compostera:</strong> para producir abono propio. Reduce un 40% de los residuos orgánicos y enseña el ciclo de la materia.</li>
+            <li><strong>Vivero pequeño:</strong> cajones de germinación para reproducir plantas, reponer las comidas por las orugas y regalar a otras escuelas.</li>
+            <li><strong>Pluviómetro:</strong> lata con regla pegada. Registra la lluvia y permite analizar los ritmos estacionales.</li>
+            <li><strong>Señalética:</strong> cartelitos con nombre común, científico y especie de mariposa asociada. Se pueden sumar QR con información ampliada.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="foto-grid-3">
+      <div class="foto-placeholder">
+        <span class="ico">📷</span>
+        <p><strong>Foto:</strong> preparación del suelo o sustrato (estudiantes con palas o mezclando compost).</p>
+      </div>
+      <div class="foto-placeholder">
+        <span class="ico">📷</span>
+        <p><strong>Foto:</strong> trasplante de asclepias u otra planta hospedera al jardín.</p>
+      </div>
+      <div class="foto-placeholder">
+        <span class="ico">📷</span>
+        <p><strong>Foto:</strong> jardín terminado con cartelería y bebedero.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+
+<div class="cap-header" style="background:var(--musgo)">
+  <div class="cap-numero">Capítulo 06</div>
+  <h1 class="cap-titulo">Mantenimiento y evaluación del jardín</h1>
+  <p class="cap-desc">Un jardín con plantas nativas requiere poco mantenimiento una vez establecido. Lo que sí requiere es atención.</p>
+  <span class="cap-emoji">📋</span>
+</div>
+
+<div class="seccion seccion-alt">
+  <div class="pagina">
+
+    <h2>Tareas de mantenimiento por estación</h2>
+
+    <div class="calendario">
+      <div class="cal-mes">
+        <span class="cal-mes-header">Verano</span>
+        <span class="cal-mes-nombre">Dic – Feb</span>
+        <span class="cal-tarea">🚿 Riego diario</span>
+        <span class="cal-tarea">👁️ Observar orugas</span>
+        <span class="cal-tarea">📓 Registro</span>
+        <span class="cal-tarea">🌱 Reponer plantas</span>
+      </div>
+      <div class="cal-mes">
+        <span class="cal-mes-header">Otoño</span>
+        <span class="cal-mes-nombre">Mar – May</span>
+        <span class="cal-tarea">🚿 Riego moderado</span>
+        <span class="cal-tarea">🌱 Compost</span>
+        <span class="cal-tarea">✂️ Poda liviana</span>
+        <span class="cal-tarea">🌰 Semillas vivero</span>
+      </div>
+      <div class="cal-mes">
+        <span class="cal-mes-header">Invierno</span>
+        <span class="cal-mes-nombre">Jun – Ago</span>
+        <span class="cal-tarea">💧 Riego mínimo</span>
+        <span class="cal-tarea">🌱 Abono anual</span>
+        <span class="cal-tarea">✂️ Poda principal</span>
+        <span class="cal-tarea">📏 Diagnóstico</span>
+      </div>
+      <div class="cal-mes">
+        <span class="cal-mes-header">Primavera</span>
+        <span class="cal-mes-nombre">Sep – Nov</span>
+        <span class="cal-tarea">🚿 Riego frecuente</span>
+        <span class="cal-tarea">🌱 Siembra nueva</span>
+        <span class="cal-tarea">🦋 Primer avistaje</span>
+        <span class="cal-tarea">📓 Registro intenso</span>
+      </div>
+    </div>
+
+    <h2>Claves del mantenimiento</h2>
+
+    <ul class="lista-eco">
+      <li><span class="ico">💧</span><div><strong>Riego:</strong> el mejor momento es la mañana temprano. Introducir el dedo en la tierra para chequear humedad. Exceso: babosas y hongos. Deficiencia: marchitamiento y tierra seca. Se puede recolectar agua de lluvia con el pluviómetro.</div></li>
+      <li><span class="ico">🌱</span><div><strong>Compost:</strong> incorporar una vez al año, en invierno, para asegurar plantas sanas para las orugas. Lo ideal es producirlo en la compostera escolar.</div></li>
+      <li><span class="ico">🥬</span><div><strong>Reposición de plantas:</strong> las orugas son muy voraces. Tener plantas en stock en el vivero para reponer cuando las existentes estén muy comidas.</div></li>
+      <li><span class="ico">✂️</span><div><strong>Poda:</strong> realizarla al fin del invierno / comienzos de la primavera, cuando la actividad de las mariposas es menor y no hay desove activo. Las ramas podadas se pueden usar para gajos y reproducir más plantas.</div></li>
+    </ul>
+
+    <div class="alerta">
+      <span class="alerta-ico">🚫</span>
+      <div class="alerta-body">
+        <h4>Sin pesticidas, nunca</h4>
+        <p>En un jardín donde se promueve la vida, no se debe aplicar ningún producto que elimine a los insectos que pudieran aparecer. Si aparece una planta con síntomas, observar si se trata de exceso o carencia de sol, agua o nutrientes y ajustar esas variables. Los pesticidas también son tóxicos en espacios donde circulan niños.</p>
+      </div>
+    </div>
+
+    <h2>Evaluación y rediseño</h2>
+
+    <p>Se tiende a pensar un jardín como algo estático. Esta propuesta transforma esa idea: el jardín es un ecosistema dinámico donde existe movimiento de vida y muerte constantemente. En invierno habrá más quietud; en verano, más insectos y frondosidad.</p>
+
+    <p>Llevar un registro continuo permite evaluar posibles rediseños. A lo largo de los años, podrán aparecer nuevas plantas —por semillas transportadas por aves— y nuevas especies de insectos que no estaban en el diseño original. Eso no es un error: es el jardín madurando.</p>
+
+    <div class="grid-2">
+      <div class="tarjeta tarjeta-verde">
+        <span class="badge badge-verde">¿El jardín está saludable?</span>
+        <ul class="lista-eco" style="margin:0.5rem 0 0">
+          <li><span class="ico">✓</span>Hay orugas en las plantas hospederas</li>
+          <li><span class="ico">✓</span>Las plantas tienen flores o brotes activos</li>
+          <li><span class="ico">✓</span>Se ven adultos visitando las flores</li>
+          <li><span class="ico">✓</span>Hay otras especies de insectos (abejas, vaquitas)</li>
+        </ul>
+      </div>
+      <div class="tarjeta tarjeta-tierra">
+        <span class="badge badge-tierra">¿Hay que revisar algo?</span>
+        <ul class="lista-eco" style="margin:0.5rem 0 0">
+          <li><span class="ico">⚠️</span>No se ven orugas ni adultos en semanas</li>
+          <li><span class="ico">⚠️</span>Las plantas muestran hojas amarillas o marchitas</li>
+          <li><span class="ico">⚠️</span>Hay presencia de caracoles, babosas o moho</li>
+          <li><span class="ico">⚠️</span>El suelo está siempre húmedo o siempre seco</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>El cuaderno de campo colectivo</h2>
+
+    <p>El cuaderno de campo es el instrumento de seguimiento científico del jardín. Sin registro, no hay evidencia. Sin evidencia, no hay aprendizaje acumulable ni evaluación posible.</p>
+
+    <div class="tarjeta" style="margin:1.5rem 0">
+      <span class="badge badge-verde">Modelo de registro semanal</span>
+      <table class="tabla-plantas" style="margin:0.75rem 0 0">
+        <thead>
+          <tr>
+            <th>Fecha</th>
+            <th>Especie observada</th>
+            <th>Estadio</th>
+            <th>Planta</th>
+            <th>Observaciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="color:var(--piedra);font-style:italic">dd/mm/aaaa</td>
+            <td style="color:var(--piedra);font-style:italic">Nombre común</td>
+            <td style="color:var(--piedra);font-style:italic">Huevo / oruga / crisálida / adulto</td>
+            <td style="color:var(--piedra);font-style:italic">Planta donde se encontró</td>
+            <td style="color:var(--piedra);font-style:italic">Cantidad, comportamiento, clima</td>
+          </tr>
+          <tr>
+            <td>&nbsp;</td><td></td><td></td><td></td><td></td>
+          </tr>
+          <tr>
+            <td>&nbsp;</td><td></td><td></td><td></td><td></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="foto-placeholder">
+      <span class="ico">📷</span>
+      <p><strong>Foto sugerida:</strong> cuaderno de campo del jardín de la ENSA con registros reales de los estudiantes.</p>
+    </div>
+
+  </div>
+</div>
+
+
+
+<div class="pie">
+  <span>Manual <em>Jardín de Mariposas en la Escuela</em> · Parte 1 · 2025</span>
+  <span>IFD N.° 123 — ENSA Arrecifes · Proyecto <em>Alas para Aprender</em></span>
+  <span>Basado en Ciccale Smit, M. (2022). Ed. FAUBA</span>
+</div>
+</div>
+</div>
+
+<script>
+function showPanel(id){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('#main-nav button').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const map={presentacion:0,contenidos:1,propositos:2,modos:3,evaluacion:4,secuencia:5,sintesis:6,biblio:7,manual:8};
+  const btns=[...document.querySelectorAll('#main-nav button')];
+  if(map[id]!==undefined) btns[map[id]].classList.add('active');
+  if(id==='manual'){btns[8].style.background='#E65100';btns[8].style.borderColor='#E65100';btns[8].style.color='#fff';}
+}
+function showClase(n){
+  document.querySelectorAll('.clase-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.clase-tab').forEach(b=>b.classList.remove('active'));
+  document.getElementById('clase-'+n).classList.add('active');
+  document.querySelectorAll('.clase-tab')[n-1].classList.add('active');
+}
+</script>
+
+<!-- MODAL: GUIA DE OBSERVACION -->
+<div class="modal-overlay" id="modal-guia">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div><h3>Guía de observación en el jardín</h3><span>Clase 1 · Para imprimir · Una copia por estudiante</span></div>
+      <button class="modal-close" onclick="closeModal('modal-guia')">×</button>
+    </div>
+    <div class="modal-body">
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:1.25rem">
+        <div style="border:0.5px solid #DDD;border-radius:6px;padding:.6rem"><span style="font-size:10px;color:#888;display:block;margin-bottom:.2rem;text-transform:uppercase;letter-spacing:.5px">Nombre y apellido</span><span style="border-bottom:1.5px solid #AAA;display:block;height:20px"></span></div>
+        <div style="border:0.5px solid #DDD;border-radius:6px;padding:.6rem"><span style="font-size:10px;color:#888;display:block;margin-bottom:.2rem;text-transform:uppercase;letter-spacing:.5px">Fecha</span><span style="border-bottom:1.5px solid #AAA;display:block;height:20px"></span></div>
+        <div style="border:0.5px solid #DDD;border-radius:6px;padding:.6rem"><span style="font-size:10px;color:#888;display:block;margin-bottom:.2rem;text-transform:uppercase;letter-spacing:.5px">Grupo n.°</span><span style="border-bottom:1.5px solid #AAA;display:block;height:20px"></span></div>
+      </div>
+      <div class="mdoc-section-title"><span class="mdoc-snum">1</span> Antes de salir: mis anticipaciones</div>
+      <p class="mdoc-instruccion">Antes de ir al jardín, anotá lo que creés que vas a encontrar. No hay respuestas incorrectas: lo interesante es comparar después de la salida.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem">
+        <div style="background:#EAF3DE;border:0.5px solid #C0DD97;border-radius:6px;padding:.75rem">
+          <div style="font-size:11px;font-weight:500;color:#27500A;margin-bottom:.5rem">🌱 ¿Qué plantas creés que hay?</div>
+          <span style="display:block;font-size:11px;color:#888;margin-bottom:2px">1.</span><span class="mdoc-linea"></span>
+          <span style="display:block;font-size:11px;color:#888;margin-bottom:2px;margin-top:4px">2.</span><span class="mdoc-linea"></span>
+          <span style="display:block;font-size:11px;color:#888;margin-bottom:2px;margin-top:4px">3.</span><span class="mdoc-linea"></span>
+        </div>
+        <div style="background:#E3F2FD;border:0.5px solid #85B7EB;border-radius:6px;padding:.75rem">
+          <div style="font-size:11px;font-weight:500;color:#0C447C;margin-bottom:.5rem">🐛 ¿Qué animales o insectos creés que vas a ver?</div>
+          <span style="display:block;font-size:11px;color:#888;margin-bottom:2px">1.</span><span class="mdoc-linea"></span>
+          <span style="display:block;font-size:11px;color:#888;margin-bottom:2px;margin-top:4px">2.</span><span class="mdoc-linea"></span>
+          <span style="display:block;font-size:11px;color:#888;margin-bottom:2px;margin-top:4px">3.</span><span class="mdoc-linea"></span>
+        </div>
+      </div>
+
+      <div class="mdoc-section-title"><span class="mdoc-snum">2</span> En el jardín: registro de observación</div>
+      <p class="mdoc-instruccion">Recorrés el jardín en grupo. Antes de escribir, mirá con atención. Usá la lupa si la tenés. Anotá lo que ves, no lo que suponés.</p>
+
+      <div style="font-size:12px;font-weight:500;color:#27500A;margin:.75rem 0 .4rem">🌱 Plantas que observé — registrá al menos 3</div>
+      <table class="mdoc-tabla-obs">
+        <thead><tr><th style="width:28px">N.°</th><th>¿Cómo es? (forma, color de hoja, flores)</th><th style="width:80px">¿Flores?</th><th style="width:80px">¿Insectos?</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td></td><td></td><td></td></tr>
+          <tr><td>2</td><td></td><td></td><td></td></tr>
+          <tr><td>3</td><td></td><td></td><td></td></tr>
+          <tr><td>4</td><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+
+      <div style="font-size:12px;font-weight:500;color:#0C447C;margin:.75rem 0 .4rem">🐛 Animales e insectos que observé — registrá al menos 3</div>
+      <table class="mdoc-tabla-obs">
+        <thead><tr><th style="width:28px">N.°</th><th>¿Cómo es? (tamaño, color, alas, patas)</th><th style="width:100px">¿Dónde estaba?</th><th style="width:80px">¿Qué hacía?</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td></td><td></td><td></td></tr>
+          <tr><td>2</td><td></td><td></td><td></td></tr>
+          <tr><td>3</td><td></td><td></td><td></td></tr>
+          <tr><td>4</td><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+
+      <div style="font-size:12px;font-weight:500;color:#633806;margin:.75rem 0 .4rem">🔗 Una relación que observé — registrá al menos 1</div>
+      <p style="font-size:11.5px;color:#555;margin-bottom:.75rem;line-height:1.55">Una relación es cuando un ser vivo usa o necesita a otro (ej: insecto sobre una flor, oruga comiendo una hoja, pájaro cerca de las plantas).</p>
+      <div class="mdoc-rel">
+        <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px"><span class="mdoc-rel-label" style="background:#E3F2FD;color:#0C447C">¿Quién?</span><span class="mdoc-linea" style="flex:1"></span></div>
+        <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px"><span class="mdoc-rel-label" style="background:#FFF8E1;color:#633806">¿Qué hacía?</span><span class="mdoc-linea" style="flex:1"></span></div>
+        <div style="display:flex;align-items:center;gap:6px"><span class="mdoc-rel-label" style="background:#EAF3DE;color:#27500A">¿Dónde?</span><span class="mdoc-linea" style="flex:1"></span></div>
+      </div>
+      <div style="margin-bottom:.4rem;font-size:12px;color:#555">Describila con tus palabras:</div>
+      <span class="mdoc-linea"></span>
+      <span class="mdoc-linea" style="margin-top:4px"></span>
+
+      <div class="mdoc-section-title" style="margin-top:1.25rem"><span class="mdoc-snum">3</span> Dibujo de campo</div>
+      <p class="mdoc-instruccion">Dibujá con detalle el ser vivo que más te llamó la atención: colores, tamaño relativo, dónde estaba.</p>
+      <div style="border:2px dashed #C0DD97;border-radius:8px;height:140px;display:flex;align-items:center;justify-content:center;color:#888;font-size:12px;margin-bottom:.75rem">Espacio para dibujo de campo</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:1rem">
+        <div><span style="font-size:10px;color:#888;display:block;margin-bottom:.2rem">¿Qué dibujé?</span><span class="mdoc-linea"></span></div>
+        <div><span style="font-size:10px;color:#888;display:block;margin-bottom:.2rem">¿Dónde estaba en el jardín?</span><span class="mdoc-linea"></span></div>
+      </div>
+
+      <div class="mdoc-section-title"><span class="mdoc-snum">4</span> De vuelta en el aula: reflexionar</div>
+      <p style="font-size:13px;font-weight:500;color:#333;margin-bottom:.4rem">¿Coincidió con lo que esperabas?</p>
+      <span class="mdoc-linea"></span><span class="mdoc-linea" style="margin-top:4px"></span><span class="mdoc-linea" style="margin-top:4px"></span>
+      <p style="font-size:13px;font-weight:500;color:#333;margin:.85rem 0 .4rem">La pregunta que me quedó sin responder:</p>
+      <div style="border-left:3px solid #388E3C;padding:.6rem .85rem;background:#EAF3DE;border-radius:0;font-size:12px;color:#27500A;margin-bottom:.5rem;font-style:italic">Esta pregunta podés traerla a la clase 2 para seguir investigando.</div>
+      <span class="mdoc-linea"></span><span class="mdoc-linea" style="margin-top:4px"></span>
+
+      <div class="mdoc-tarea-box">
+        <strong>🏠 Tarea para la casa — para la próxima clase</strong>
+        <p style="font-size:13px;color:#333;line-height:1.65;margin-bottom:.6rem">Preguntale a un adulto de tu familia o de tu barrio: <em>¿Qué mariposas recuerda de cuando era chico/a en Arrecifes? ¿Dónde las veía? ¿En qué plantas? ¿Sigue viéndolas hoy?</em></p>
+        <p style="font-size:12px;color:#555;margin-bottom:.35rem">Lo que me contó:</p>
+        <span class="mdoc-linea"></span><span class="mdoc-linea" style="margin-top:4px"></span><span class="mdoc-linea" style="margin-top:4px"></span><span class="mdoc-linea" style="margin-top:4px"></span>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-top:.6rem">
+          <div><span style="font-size:10px;color:#666;display:block;margin-bottom:.2rem">¿A quién entrevistaste?</span><span class="mdoc-linea" style="border-color:#81C784"></span></div>
+          <div><span style="font-size:10px;color:#666;display:block;margin-bottom:.2rem">¿Cuántos años tiene aprox.?</span><span class="mdoc-linea" style="border-color:#81C784"></span></div>
+        </div>
+      </div>
+      <p style="font-size:11px;color:#888;margin-top:.85rem;text-align:center;font-style:italic">Guardá esta guía completa: la vas a necesitar en la clase 2 y en la clase 5.</p>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: TEXTO CLASE 3 -->
+<div class="modal-overlay" id="modal-texto">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div><h3>Cuando el campo se quedó en silencio</h3><span>Texto para lectura en voz alta · Clase 3</span></div>
+      <button class="modal-close" onclick="closeModal('modal-texto')">×</button>
+    </div>
+    <div class="modal-body">
+      <div style="background:#EAF3DE;border-left:4px solid #388E3C;padding:.75rem 1rem;margin-bottom:1.25rem;font-size:12.5px;color:#27500A;border-radius:0">
+        <strong>Nota para la docente:</strong> Texto adaptado para cuarto año, para ser leído en voz alta con pausas. El texto tiene tres partes; entre cada parte, hacer una sola pregunta al grupo antes de continuar.
+      </div>
+      <p class="mdoc-sub">El paisaje de Arrecifes, la soja y las mariposas que ya casi no se ven</p>
+
+      <div class="mdoc-parte">I. El campo que conocemos no siempre fue así</div>
+      <p class="mdoc-p">Si miraras el partido de Arrecifes desde arriba, verías hileras de soja y maíz hasta donde alcanza la vista. Pero ese paisaje no estuvo siempre así.</p>
+      <p class="mdoc-p">Hace cincuenta o sesenta años, en esos mismos campos había pastizales con muchas plantas distintas: cardos, tréboles, verbenas, mburucuyá silvestre. Esa diversidad de plantas era el hogar de muchos seres vivos, entre ellos las mariposas.</p>
+      <p class="mdoc-p">Cada especie de mariposa necesita una planta específica para poner sus huevos: esa planta se llama <strong>planta hospedera</strong>. La mariposa monarca, por ejemplo, solo puede poner sus huevos en la asclepias —esa planta de flores naranja que viste en el jardín de la escuela—. Si la asclepias desaparece, la monarca no puede reproducirse y poco a poco deja de existir.</p>
+      <div class="mdoc-pausa">✋ <strong>Pausa 1:</strong> ¿Qué perdieron las mariposas cuando cambió el paisaje?</div>
+
+      <div class="mdoc-parte">II. La soja, el maíz y lo que fue cambiando</div>
+      <p class="mdoc-p">A partir de los años noventa, la región pampeana vivió una transformación muy grande. Los productores agropecuarios empezaron a sembrar cada vez más soja y maíz, porque el precio era alto en el mundo. Para tener más superficie de cultivo, fueron eliminando la vegetación que no era útil para ellos.</p>
+      <p class="mdoc-p">Así fueron desapareciendo las verbenas, los mburucuyás, los cardos, la chilca: exactamente las plantas que las mariposas necesitaban. Cuando una planta hospedera desaparece del paisaje, la mariposa que dependía de ella empieza a desaparecer también. No de golpe: poco a poco, generación tras generación, le quedan menos lugares donde vivir.</p>
+      <div class="mdoc-box"><strong>Fragmentación del hábitat:</strong> cuando los espacios con vegetación nativa quedan separados entre sí por campos de cultivo, las mariposas no pueden moverse de uno a otro. Quedan atrapadas en pequeños parches aislados. Eso debilita las poblaciones y acelera su desaparición.</div>
+      <div class="mdoc-pausa">✋ <strong>Pausa 2:</strong> ¿Por qué desaparece la mariposa si desaparece su planta hospedera?</div>
+
+      <div class="mdoc-parte">III. Los agroquímicos y su efecto sobre los insectos</div>
+      <p class="mdoc-p">Junto con la expansión de los cultivos llegó otra cosa: los <strong>agroquímicos</strong>. Son productos químicos que se usan en la agricultura para controlar plagas o eliminar plantas no deseadas. Los más comunes son los <em>herbicidas</em> —que matan plantas— y los <em>insecticidas</em> —que matan insectos.</p>
+      <p class="mdoc-p">El problema es que los agroquímicos no distinguen. Un herbicida elimina las "malezas" del cultivo, pero también elimina las verbenas y los mburucuyás que crecen cerca. Un insecticida mata una plaga, pero también mata las orugas de mariposas que están en el área.</p>
+      <p class="mdoc-p">Además, estos productos no se quedan donde se aplican. El viento los lleva. La lluvia los arrastra a los arroyos. Así llegan a los jardines del barrio, a los bordes de los caminos. En Arrecifes el uso de agroquímicos es muy intenso y el ambiente donde viven las mariposas está expuesto a ellos de manera permanente.</p>
+      <p class="mdoc-p">Las mariposas son muy sensibles a los insecticidas porque su cuerpo es pequeño y están en contacto directo con las plantas. Incluso dosis muy bajas pueden ser letales para una oruga. Si la oruga muere, el ciclo de vida se interrumpe antes de llegar a la mariposa adulta.</p>
+      <div class="mdoc-pausa">✋ <strong>Pausa 3:</strong> ¿Qué tiene que ver el herbicida con el jardín de la escuela?</div>
+
+      <div class="mdoc-parte">Para llevarse: una imagen</div>
+      <p class="mdoc-p">Imaginá un campo de Arrecifes de hace cincuenta años. En el borde hay mburucuyás silvestres. En sus flores, mariposas que ponen huevos. En sus hojas, orugas que se alimentan. En el suelo, crisálidas que esperan. Todo eso ocurre solo, sin que nadie lo cuide.</p>
+      <p class="mdoc-p">Ese mismo campo hoy. El mburucuyá ya no está: fue eliminado con herbicida. La mariposa tampoco está. El ciclo se interrumpió. El campo está quieto.</p>
+      <p class="mdoc-p">Eso es lo que muchos adultos recuerdan: ese movimiento de vida que ya no está. Y eso es también lo que el jardín de la escuela intenta recuperar: un lugar donde las plantas nativas vuelvan a estar y las mariposas vuelvan a tener un lugar para vivir.</p>
+
+      <div class="mdoc-parte">Palabras del texto</div>
+      <table class="mdoc-glosario">
+        <tr><td>Agroquímico</td><td>Producto químico usado en la agricultura para controlar plagas o eliminar plantas no deseadas. Pueden ser herbicidas (matan plantas) o insecticidas (matan insectos).</td></tr>
+        <tr><td>Herbicida</td><td>Tipo de agroquímico que elimina plantas. Afecta también a las plantas nativas de las que dependen las mariposas.</td></tr>
+        <tr><td>Insecticida</td><td>Tipo de agroquímico que mata insectos. Aunque se usa para controlar plagas, también afecta a mariposas, abejas y otros polinizadores.</td></tr>
+        <tr><td>Planta hospedera</td><td>Planta en la que una mariposa pone sus huevos y de la que se alimentan las orugas. Si esa planta desaparece, la mariposa no puede reproducirse.</td></tr>
+        <tr><td>Vegetación nativa</td><td>Plantas originarias de una región, que crecen solas sin que nadie las haya plantado. En Arrecifes: verbena, mburucuyá, asclepias, cardos.</td></tr>
+      </table>
+
+      <div style="background:#FFF8E1;border:0.5px solid #EF9F27;border-radius:8px;padding:1rem;margin-top:1rem">
+        <strong style="display:block;font-size:13px;color:#633806;margin-bottom:.75rem">Preguntas para la discusión guiada (elegir 2 o 3)</strong>
+        <div class="mdoc-preguntas">
+          <div class="mdoc-pregunta"><div class="mdoc-pnum">1</div><div class="mdoc-ptxt">¿Quiénes toman las decisiones sobre qué plantar en los campos de Arrecifes? ¿Quiénes se benefician? ¿Quiénes se perjudican?</div></div>
+          <div class="mdoc-pregunta"><div class="mdoc-pnum">2</div><div class="mdoc-ptxt">¿Por qué los agroquímicos no se quedan solo en el campo donde se aplican? ¿Cómo llegan a otros lugares?</div></div>
+          <div class="mdoc-pregunta"><div class="mdoc-pnum">3</div><div class="mdoc-ptxt">¿Qué le pasaría a la mariposa monarca si la asclepias del jardín fuera fumigada con insecticida? ¿Y con herbicida?</div></div>
+          <div class="mdoc-pregunta"><div class="mdoc-pnum">4</div><div class="mdoc-ptxt">¿El cambio en el paisaje de Arrecifes fue inevitable? ¿Podrían haber sido distintas las decisiones?</div></div>
+        </div>
+      </div>
+
+      <div class="mdoc-consigna">
+        <strong>Consigna para el cuaderno de campo · al cerrar la clase</strong>
+        <p>Completá en tu cuaderno la siguiente línea de tiempo:</p>
+        <p style="margin-top:.5rem"><strong>¿Qué había antes?</strong></p><span class="mdoc-linea"></span>
+        <p style="margin-top:.5rem"><strong>¿Qué cambió y por qué?</strong></p><span class="mdoc-linea"></span>
+        <p style="margin-top:.5rem"><strong>¿Cuáles son las consecuencias para las mariposas?</strong></p><span class="mdoc-linea"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: FICHA DE SEGUIMIENTO -->
+<div class="modal-overlay" id="modal-ficha">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div><h3>Ficha de seguimiento en casa</h3><span>Clase 5 · Imprimir una por estudiante · Plastificar si es posible</span></div>
+      <button class="modal-close" onclick="closeModal('modal-ficha')">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="ficha-seg">
+        <div class="ficha-seg-header">🦋 Mi jardín de mariposas en casa · Proyecto Alas para aprender — ENSA Arrecifes 2026</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem">
+          <div class="ficha-seg-campo">
+            <span class="ficha-seg-label">Planta</span>
+            <span class="ficha-seg-linea"></span>
+          </div>
+          <div class="ficha-seg-campo">
+            <span class="ficha-seg-label">Mariposa que puede atraer</span>
+            <span class="ficha-seg-linea"></span>
+          </div>
+        </div>
+        <ul class="ficha-seg-instrucciones">
+          <li><span>📍</span>Ubicala en un lugar con al menos 4 horas de sol por día.</li>
+          <li><span>💧</span>Regala cuando la tierra esté seca (tocá con el dedo: si está húmedo, esperá).</li>
+          <li><span>🚫</span>Nunca uses insecticidas ni herbicidas cerca de la planta.</li>
+          <li><span>👀</span>Observá: ¿llegaron mariposas? ¿Hay huevos o orugas en las hojas?</li>
+        </ul>
+        <div class="ficha-seg-registros">
+          <div style="font-size:12px;font-weight:500;color:#1B5E20;margin-bottom:.5rem">Mis registros de observación:</div>
+          <div class="ficha-seg-reg-row"><span style="font-size:11px;color:#888">Fecha</span><span style="font-size:11px;color:#888">¿Qué viste?</span></div>
+          <div class="ficha-seg-reg-row"><span class="ficha-seg-linea" style="border-color:#81C784"></span><span class="ficha-seg-linea" style="border-color:#81C784"></span></div>
+          <div class="ficha-seg-reg-row" style="margin-top:6px"><span class="ficha-seg-linea" style="border-color:#81C784"></span><span class="ficha-seg-linea" style="border-color:#81C784"></span></div>
+          <div class="ficha-seg-reg-row" style="margin-top:6px"><span class="ficha-seg-linea" style="border-color:#81C784"></span><span class="ficha-seg-linea" style="border-color:#81C784"></span></div>
+        </div>
+        <div style="margin-top:1rem;padding-top:.75rem;border-top:0.5px solid #C8E6C9">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem">
+            <div><span class="ficha-seg-label">Escuela</span><span class="ficha-seg-linea"></span></div>
+            <div><span class="ficha-seg-label">Docente</span><span class="ficha-seg-linea"></span></div>
+          </div>
+        </div>
+        <div class="ficha-pie">Esta planta es parte del Corredor de Mariposas de Arrecifes.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
